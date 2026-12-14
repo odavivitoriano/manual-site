@@ -107,7 +107,7 @@
     });
     $$("[data-indice-mand]").forEach(function (a) { a.classList.toggle("e-lido", !!lidos[a.getAttribute("data-indice-mand")]); });
     var n = nLidos();
-    var frase = n === 0 ? "Nenhum lido ainda" : n === 10 ? "Você leu os 10. Que Deus confirme cada um no seu coração." : (n === 1 ? "1 de 10 lido" : n + " de 10 lidos");
+    var frase = n === 0 ? "Nenhum lido ainda" : n === 10 ? "Você leu os 10." : (n === 1 ? "1 de 10 lido" : n + " de 10 lidos");
     if (dezConta) dezConta.textContent = frase;
     if (indiceDez) indiceDez.textContent = n ? n + " de 10" : "";
   }
