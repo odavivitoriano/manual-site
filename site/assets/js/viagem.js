@@ -1,0 +1,99 @@
+/* Orientações de viagem · PACI27
+   - o mapa se endireita e aproxima de Capela do Alto conforme a rolagem
+   - painel de horários com letras que viram (como nos aeroportos)
+   - seletor de idade para mostrar só os documentos daquele aluno
+   - linha da rota nas etapas, com a andorinha marcando onde a leitura está
+   A barra de capítulo, o índice e o aviso vêm do manual.js. */
+(function () {
+  "use strict";
+  var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  // ---------- rotas: cada uma começa um pouco depois da outra; voos param se o sistema pede calma
+  $$(".mapa-br__rota").forEach(function (r, i) { r.style.setProperty("--i", i); });
+  var svg = $(".mapa-br");
+  if (svg && calmo && svg.pauseAnimations) { svg.pauseAnimations(); $$(".mapa-br__voo").forEach(function (v) { v.style.display = "none"; }); }
+
+  // ---------- painel de horários
+  var LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÃÕÇ0123456789/:";
+  $$("[data-placa]").forEach(function (el) {
+    var alvo = el.getAttribute("data-placa");
+    el.setAttribute("aria-label", el.textContent.trim());
+    el.textContent = "";
+    var caixa = document.createElement("span"); caixa.className = "placa"; caixa.setAttribute("aria-hidden", "true");
+    var cs = alvo.split("").map(function (ch) {
+      var c = document.createElement("span");
+      c.className = "placa__c" + (ch === " " ? " placa__c--vazio" : "");
+      c.textContent = ch === " " ? "" : (calmo ? ch : " ");
+      caixa.appendChild(c);
+      return { el: c, alvo: ch };
+    });
+    el.appendChild(caixa);
+    el._placa = cs;
+  });
+  function vira(el) {
+    var cs = el._placa; if (!cs || calmo) return;
+    cs.forEach(function (c, i) {
+      if (c.alvo === " ") return;
+      var voltas = 5 + i, n = 0;
+      var t = setInterval(function () {
+        n++;
+        c.el.textContent = n >= voltas ? c.alvo : LETRAS.charAt(Math.floor(Math.random() * LETRAS.length));
+        if (n >= voltas) clearInterval(t);
+      }, 50);
+    });
+  }
+  var placas = $$("[data-placa]");
+  if ("IntersectionObserver" in window && !calmo) {
+    var ioP = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { vira(e.target); ioP.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    placas.forEach(function (p) { ioP.observe(p); });
+  } else { placas.forEach(function (p) { p._placa && p._placa.forEach(function (c) { c.el.textContent = c.alvo === " " ? "" : c.alvo; }); }); }
+
+  // ---------- idade: mostra só o caso escolhido (tocar de novo mostra os dois)
+  var botoes = $$(".idade__botao"), casos = $$(".idade__caso"), caixaCasos = $(".idade__casos");
+  function mostra(idade) {
+    botoes.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-idade") === idade ? "true" : "false"); });
+    casos.forEach(function (c) { c.hidden = !!idade && c.getAttribute("data-caso") !== idade; });
+    if (caixaCasos) caixaCasos.classList.toggle("idade__casos--dois", !idade);
+  }
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var idade = b.getAttribute("data-idade");
+      mostra(b.getAttribute("aria-pressed") === "true" ? "" : idade);
+    });
+  });
+  mostra("");
+
+  // ---------- rolagem: mapa e linha das etapas
+  var hero = $(".rota"), plano = $(".rota__plano");
+  var linha = $(".etapas__linha"), feito = $("#etapas-feito"), ave = $("#etapas-ave");
+  var etapas = $$(".etapa");
+  var pedido = false;
+  function quadro() {
+    pedido = false;
+    var vh = window.innerHeight;
+    if (hero && plano && !calmo) {
+      var r = hero.getBoundingClientRect();
+      var t = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height * 0.8)));
+      plano.style.setProperty("--t", t.toFixed(4));
+    }
+    if (linha && feito) {
+      var rl = linha.getBoundingClientRect();
+      var alvo = vh * 0.45;
+      var p = Math.max(0, Math.min(rl.height, alvo - rl.top));
+      feito.style.height = p + "px";
+      if (ave) ave.style.top = p + "px";
+      etapas.forEach(function (e) {
+        var n = $(".etapa__n", e);
+        if (n) e.classList.toggle("passou", n.getBoundingClientRect().top + n.offsetHeight / 2 <= alvo);
+      });
+    }
+  }
+  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
+  window.addEventListener("scroll", pede, { passive: true });
+  window.addEventListener("resize", pede);
+  quadro();
+})();

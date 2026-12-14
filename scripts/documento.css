@@ -1,0 +1,153 @@
+/* Versão em PDF (A4) dos dois manuais. Só é usada pelo scripts/gerar-pdfs.py.
+   Tipografia só em Metropolis (fonte da marca, licença aberta, pode ir dentro do PDF):
+   a Heading é do Adobe Fonts e a licença web não deixa embuti-la no arquivo. */
+@page { size: A4; margin: 18mm 17mm 20mm; }
+:root { --f-titulo: "Metropolis", Arial, sans-serif; --f-rotulo: "Metropolis", Arial, sans-serif; }
+html, body { background: #fff !important; }
+body { font-size: 10.5pt !important; line-height: 1.5 !important; color: #090C10 !important; padding: 0 !important; }
+* { animation: none !important; transition: none !important; }
+a { color: inherit !important; text-decoration: none !important; }
+.wrap { max-width: none !important; padding: 0 !important; }
+
+/* Fora do papel */
+.pular, .barra, .indice, .voo, .aviso, .textura, .hero__camada, .sobre__e, .dez__andorinha, .final__andorinha,
+.lido, .local__mapa, .local__acoes, .hero__acoes, .dez__ajuda, .dez__mapa, .dez__conta, .duvidas__acoes, .painel,
+.contagem, .rodape__links, .check__grito, .hero__pdf, .ponte__acoes, .intro__abre, .competencias, .ciclo,
+.rota__mapa, .rota__acoes, .etapas__linha, .idade__botoes, .chegada__ave, .doc__icone, .topo__voltar, .rodape__assinatura { display: none !important; }
+
+/* Tudo no branco, texto preto; laranja só em números grandes */
+.hero, .rota, .ponte, .sobre, .dez__abertura, .final, .duvidas, .chegada, .rodape, .topo { background: #fff !important; color: #090C10 !important; min-height: 0 !important; }
+.hero *, .rota *, .ponte *, .sobre *, .dez__abertura *, .final *, .duvidas *, .chegada *, .rodape *, .texto--claro { color: #090C10 !important; border-color: #090C10 !important; }
+section, .intro, .local, .sobre, .dez__abertura, .dez__corpo, .final, .check, .duvidas, .carta, .etapas, .chegada, .docs, .cartao-sec { padding: 0 !important; margin: 0 0 8mm !important; }
+
+/* Capa */
+.topo__in { padding: 0 0 6mm !important; border-bottom: 2pt solid #090C10; }
+.topo__logo { width: 46mm !important; }
+.topo__nome { width: 22mm !important; }
+.hero__in, .rota__in { min-height: 0 !important; padding: 10mm 0 8mm !important; display: block !important; }
+.hero__titulo, .rota__titulo { display: block !important; }
+.hero__nome, .rota__nome { display: block !important; width: 26mm !important; margin-bottom: 4mm; filter: invert(1); }
+.grito, .rota__grande { display: block !important; font-size: 40pt !important; line-height: 1.05 !important; font-weight: 700; letter-spacing: -0.01em !important; max-width: none !important; }
+.grito__linha { display: inline !important; }
+.hero__data, .rota__sub, .rota__meio { margin-top: 3mm; font-size: 12pt !important; }
+.rota__sub { font-weight: 700; text-transform: none !important; }
+
+/* Títulos */
+.titulo-secao, .dez__titulo, .etapa__titulo, .mand__titulo, .grupo__titulo, .doc__titulo, .idade__titulo, .chegada__texto, .final__texto, .texto__lead, .cartao__dado--rota dd, .regra {
+  font-family: "Metropolis", Arial, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; text-transform: none !important;
+}
+.titulo-secao, .dez__titulo { font-size: 20pt !important; line-height: 1.15 !important; margin-bottom: 3mm !important; }
+.texto__lead, .final__texto, .chegada__texto { font-size: 13pt !important; line-height: 1.35 !important; max-width: none !important; }
+.texto { gap: 3mm !important; max-width: none !important; }
+.intro__grade, .carta__in { display: block !important; }
+.intro { break-before: page; }
+
+/* Onde e quando */
+.local__cabeca { padding-top: 0 !important; border: 0 !important; display: block !important; }
+.local__dados { grid-template-columns: 1fr 1fr 1fr 1fr !important; margin-top: 2mm !important; }
+.dado { padding: 2mm 3mm 3mm 0 !important; }
+.dado + .dado { padding-left: 3mm !important; }
+.dado__grande { font-family: "Metropolis", Arial, sans-serif !important; font-size: 18pt !important; margin-bottom: 1mm !important; }
+.dado dd { font-size: 10pt !important; }
+
+/* Missão AMME e Escola */
+.sobre__in { display: block !important; }
+.sobre__bloco { gap: 3mm !important; margin-bottom: 6mm; }
+.numeros { max-width: none !important; }
+.numero__valor { font-family: "Metropolis", Arial, sans-serif !important; font-size: 20pt !important; color: #FF3300 !important; }
+
+/* Dez Mandamentos */
+.dez__abertura { break-before: page; }
+.dez__dez { display: none !important; }
+.dez__sub { font-family: "Metropolis", Arial, sans-serif !important; font-size: 11pt !important; text-transform: none !important; font-weight: 700; }
+.mand { display: grid !important; grid-template-columns: 12mm minmax(0, 1fr) !important; gap: 0 4mm !important; padding: 5mm 0 !important; border-bottom: 1pt solid #090C10 !important; }
+.mand__num { position: static !important; font-family: "Metropolis", Arial, sans-serif !important; font-size: 26pt !important; line-height: 1 !important; color: #FF3300 !important; clip-path: none !important; transform: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mand__corpo { gap: 2mm !important; max-width: none !important; }
+.mand__lei { margin: 0 !important; font-size: 8.5pt !important; max-width: none !important; }
+.mand__titulo { font-size: 15pt !important; line-height: 1.2 !important; }
+.mand__texto { font-size: 10.5pt !important; }
+.mand__sub, .etapa__sub { margin-top: 1mm !important; padding-top: 2mm !important; font-size: 8.5pt !important; border-top-width: 1pt !important; }
+.mand__lista li, .lista li { padding: 1.2mm 0 1.2mm 5mm !important; break-inside: avoid; }
+.mand__lista li::before, .lista li::before { top: .7em !important; width: 2.5mm !important; height: .7mm !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.mand__citacao { font-family: "Metropolis", Arial, sans-serif !important; font-size: 10.5pt !important; font-weight: 700 !important; }
+.mand__citacao cite { font-size: 9pt !important; }
+
+/* Palavra final */
+.final { break-before: avoid; }
+.final__in { gap: 3mm !important; }
+.palavra { opacity: 1 !important; }
+
+/* Checklist em duas colunas, compacto */
+.check { break-before: page; }
+.check__cabeca { display: block !important; }
+.check__intro { margin-top: 2mm; }
+.grupos { display: block !important; columns: 2; column-gap: 8mm; margin-top: 5mm !important; }
+.grupo { display: block; margin: 0 0 5mm !important; break-inside: avoid; }
+.grupo__titulo { font-size: 12.5pt !important; }
+.grupo__onde { font-size: 8pt !important; margin-top: 1mm !important; padding-bottom: 1.5mm !important; border-bottom-width: 1pt !important; }
+.grupo__conta { display: none !important; }
+.item { grid-template-columns: 3.6mm 7mm minmax(0, 1fr) !important; gap: 2.2mm !important; padding: 1mm 0 !important; min-height: 0 !important; }
+.item--sem-qtd { grid-template-columns: 3.6mm minmax(0, 1fr) !important; }
+.item input { width: 3.6mm !important; height: 3.6mm !important; border-width: .8pt !important; }
+.item__qtd { font-family: "Metropolis", Arial, sans-serif !important; font-size: 9.5pt !important; }
+.item__nome { font-size: 9pt !important; line-height: 1.3 !important; }
+.notas { margin-top: 2mm !important; gap: 1.5mm !important; }
+.nota { font-size: 8pt !important; padding: 2mm 3mm !important; background: #fff !important; border: .8pt solid #090C10; color: #090C10 !important; }
+.nota--destaque { font-weight: 700; }
+.nota-ref { color: #FF3300 !important; }
+
+/* Dúvidas e rodapé */
+.duvidas__in { display: block !important; }
+.duvidas__texto { font-size: 11pt !important; }
+.duvidas__texto::after { content: " WhatsApp da Escola: (11) 91871-9519."; font-weight: 700; }
+.rodape__in { padding: 4mm 0 0 !important; display: block !important; border-top: 1pt solid #090C10; font-size: 9pt; }
+
+/* ---------- Orientações de viagem ---------- */
+.cartao { max-width: none !important; grid-template-columns: minmax(0, 1fr) 46mm !important; break-inside: avoid; }
+.cartao__corpo { padding: 5mm 6mm !important; gap: 3mm !important; }
+.cartao__canhoto { padding: 5mm !important; border-top: 0 !important; border-left: 1.5pt dashed #090C10 !important; }
+.cartao__canhoto::before, .cartao__canhoto::after { display: none !important; }
+.cartao__dado--rota dd { font-size: 16pt !important; }
+.cartao__grande { font-family: "Metropolis", Arial, sans-serif !important; font-size: 18pt !important; }
+.cartao__barras { -webkit-print-color-adjust: exact; print-color-adjust: exact; height: 12mm !important; }
+.carta { break-before: page; }
+.etapas__in { display: block; }
+.etapa { display: grid !important; grid-template-columns: 9mm minmax(0, 1fr) !important; gap: 0 4mm !important; padding: 5mm 0 !important; border-bottom: 1pt solid #090C10; break-inside: auto; }
+.etapa__n { width: 9mm !important; height: 9mm !important; font-family: "Metropolis", Arial, sans-serif !important; font-size: 12pt !important; background: #FF3300 !important; border-color: #FF3300 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.etapa__corpo { gap: 2mm !important; max-width: none !important; }
+.etapa__titulo { font-size: 15pt !important; line-height: 1.2 !important; margin: 0 !important; break-after: avoid; }
+.etapa__lead { font-size: 10.5pt !important; }
+.etapa__dica { font-size: 9pt !important; background: #fff !important; border: .8pt solid #090C10; padding: 2mm 3mm !important; }
+.painel-voo { background: #fff !important; color: #090C10 !important; border: 1pt solid #090C10; padding: 2mm 3mm !important; }
+.painel-voo * { color: #090C10 !important; }
+.placa__c { background: #fff !important; border: .6pt solid #090C10; font-family: "Metropolis", Arial, sans-serif !important; font-size: 10pt !important; }
+.placa__c::after { display: none; }
+.idade__casos { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4mm !important; }
+.idade__caso { display: flex !important; padding: 3mm 4mm !important; gap: 2mm !important; border-width: 1pt !important; }
+.idade__caso[hidden] { display: flex !important; }
+.idade__titulo { font-size: 12pt !important; }
+.regra { font-size: 11.5pt !important; background: #fff !important; color: #090C10 !important; border: 1.5pt solid #090C10; padding: 3mm 4mm !important; }
+.atencao, .aviso-forte { background: #fff !important; border: 1pt solid #090C10 !important; border-left: 3pt solid #FF3300 !important; padding: 2mm 3mm !important; }
+.chegada { border-top: 2pt solid #090C10; padding-top: 5mm !important; }
+.docs__lista { border-top-width: 1pt !important; margin-top: 3mm !important; }
+.doc { display: block !important; padding: 3mm 0 !important; break-inside: avoid; }
+.doc__titulo { font-size: 12pt !important; }
+.doc__texto { font-size: 9.5pt !important; }
+.doc__acao { margin-top: 1mm !important; }
+.doc__acao > * { display: none !important; }
+.doc__acao::after { content: "Baixe em pacificadores.org/paci27-manual/viagem"; font-size: 9pt; font-weight: 700; }
+
+/* Quebras: o texto corre de uma página para a outra (sem página meio vazia) */
+.mand, .etapa { break-inside: auto !important; }
+.mand__titulo, .mand__sub, .etapa__titulo, .etapa__sub, .grupo__titulo { break-after: avoid; }
+.etapa .botao, #idade-titulo { display: none !important; }
+/* Número do mandamento à esquerda, sem separar do título na quebra de página */
+.mand { display: block !important; }
+.mand::after { content: ""; display: block; clear: both; }
+.mand__num { float: left; width: 12mm; }
+.mand__corpo { display: block !important; margin-left: 16mm; }
+.mand__corpo > * + * { margin-top: 2mm; }
+.mand__lei, .mand__titulo { break-after: avoid; }
+.mand__texto { break-before: avoid; }
+.ponte__texto::after { content: "Leia em pacificadores.org/paci27-manual/viagem"; font-weight: 700; }
+.ponte { border-top: 1pt solid #090C10; border-bottom: 1pt solid #090C10; padding: 4mm 0 !important; }

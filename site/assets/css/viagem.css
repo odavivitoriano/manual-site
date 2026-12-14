@@ -1,0 +1,220 @@
+/* Orientações de viagem · PACI27
+   Mesma marca do manual do aluno, com outro clima: a noite da viagem (preto),
+   as rotas do Brasil até Capela do Alto (laranja), o cartão de embarque e o painel
+   de horários. Usa a base do manual.css (tipos, botões, barra, índice, rodapé). */
+
+.pg-viagem { background: var(--branco); }
+
+/* Topo escuro ----------------------------------------------------------------- */
+.topo--escuro { background: var(--preto); color: var(--branco); }
+.topo__voltar {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 700; font-size: 15px; text-decoration: underline; text-decoration-color: var(--laranja);
+  text-decoration-thickness: 2px; text-underline-offset: 6px;
+}
+.topo__voltar:hover { text-decoration-color: var(--branco); }
+.topo--escuro :focus-visible { outline-color: var(--branco); }
+
+.botao--laranja { background: var(--laranja); color: var(--branco); border-color: var(--laranja); font-size: 19px; }
+.botao--laranja:hover { background: var(--branco); color: var(--preto); border-color: var(--branco); }
+
+/* Abertura: mapa inclinado com as rotas ------------------------------------------ */
+.pg-viagem .hero.rota { background: var(--preto); color: var(--branco); }
+.rota { position: relative; overflow: hidden; isolation: isolate; min-height: calc(100svh - 92px); display: flex; }
+.rota__mapa { position: absolute; inset: 0; z-index: 0; perspective: 1100px; perspective-origin: 50% 20%; pointer-events: none; }
+.rota__plano {
+  position: absolute; left: 50%; top: 27%; width: min(128vw, 1100px); aspect-ratio: 1;
+  transform-origin: 64.9% 69.8%;
+  transform: translate(-64%, -50%) rotateX(calc(56deg - var(--t, 0) * 50deg)) rotateZ(calc(-14deg + var(--t, 0) * 14deg)) scale(calc(1 + var(--t, 0) * .6));
+  transform-style: preserve-3d;
+}
+.mapa-br { display: block; width: 100%; height: 100%; overflow: visible; }
+.mapa-br__pais { fill: var(--cinza-escuro); stroke: rgba(255, 255, 255, .55); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.mapa-br__rota { fill: none; stroke: var(--laranja); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mapa-br__origem { fill: var(--branco); }
+.mapa-br__voo { fill: var(--branco); }
+.mapa-br__ponto { fill: var(--laranja); stroke: var(--branco); stroke-width: 3; }
+.mapa-br__onda { fill: none; stroke: var(--laranja); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.rota__etiqueta {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(18px, -50%);
+  font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0;
+  font-size: clamp(14px, 2.2vw, 22px); line-height: 1.1; white-space: nowrap; color: var(--branco);
+  padding: 6px 10px; background: var(--preto); border: 2px solid var(--laranja);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .mapa-br__rota { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--curva); transition-delay: calc(.3s + var(--i, 0) * .09s); }
+  .js .hero.pronto .mapa-br__rota { stroke-dashoffset: 0; }
+  .mapa-br__onda { animation: onda 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .mapa-br__onda--2 { animation-delay: 1.2s; }
+  .js .rota__etiqueta { opacity: 0; transition: opacity .5s linear 1.6s; }
+  .js .hero.pronto .rota__etiqueta { opacity: 1; }
+}
+@keyframes onda { from { transform: scale(1); opacity: 1; } to { transform: scale(5); opacity: 0; } }
+
+.rota__in { position: relative; z-index: 3; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 92vw; padding-bottom: 44px; }
+.rota__titulo { display: flex; flex-direction: column; gap: 14px; }
+.rota__nome { width: clamp(84px, 11vw, 120px); height: auto; }
+.rota__grande { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(60px, 15vw, 150px); line-height: 1.1; letter-spacing: -0.02em; max-width: 9ch; text-wrap: balance; }
+.rota__sub { font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: 19px; line-height: 1.2; }
+.rota__meio { font-weight: 700; font-size: 17px; }
+.rota__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+@media (max-width: 520px) { .rota__acoes .botao { flex: 1 1 100%; } }
+@media (min-width: 860px) {
+  .rota { min-height: min(calc(100svh - 92px), 920px); }
+  .rota__plano { left: 72%; top: 46%; width: min(70vw, 1000px); transform: translate(-50%, -50%) rotateX(calc(56deg - var(--t, 0) * 50deg)) rotateZ(calc(-14deg + var(--t, 0) * 14deg)) scale(calc(1 + var(--t, 0) * .6)); }
+  .rota__in { padding-top: 120px; padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .rota__plano { transform: translate(-58%, -50%) rotateX(56deg) rotateZ(-14deg); } }
+@media (prefers-reduced-motion: reduce) and (min-width: 860px) { .rota__plano { transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-14deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .rota__nome, .js .rota__sub, .js .rota__meio, .js .rota__acoes, .js .rota__grande { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--curva), transform .7s var(--curva); }
+  .js .hero.pronto .rota__nome, .js .hero.pronto .rota__sub, .js .hero.pronto .rota__meio, .js .hero.pronto .rota__acoes, .js .hero.pronto .rota__grande { opacity: 1; transform: none; }
+  .js .hero.pronto .rota__grande { transition-delay: .1s; }
+  .js .hero.pronto .rota__sub { transition-delay: .25s; }
+  .js .hero.pronto .rota__meio { transition-delay: .35s; }
+  .js .hero.pronto .rota__acoes { transition-delay: .45s; }
+}
+
+/* Cartão de embarque ----------------------------------------------------------- */
+.cartao-sec { padding: 56px 0 8px; }
+.cartao { position: relative; display: grid; max-width: 920px; border: 2px solid var(--preto); background: var(--branco); }
+.cartao__corpo { padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+.cartao__titulo { font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: 15px; line-height: 1.2; }
+.cartao__dados { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); gap: 16px 12px; align-items: end; }
+.cartao__dado { display: flex; flex-direction: column; gap: 4px; }
+.cartao__dado dt { font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: 13px; color: var(--cinza-escuro); }
+.cartao__dado dd { font-weight: 700; font-size: 16px; line-height: 1.3; }
+.cartao__dado--rota dd { font-family: var(--f-titulo); font-size: clamp(30px, 6vw, 48px); line-height: 1.1; letter-spacing: -0.02em; }
+.cartao__dado:nth-of-type(3), .cartao__dado:nth-of-type(4) { grid-column: span 1; }
+.cartao__dados > .cartao__dado:nth-child(4) { grid-column: 1; }
+.cartao__dados > .cartao__dado:nth-child(5) { grid-column: 3; }
+.cartao__dado--largo { grid-column: 1 / -1; padding-top: 14px; border-top: 1px dashed var(--preto); }
+.cartao__dado--largo dd { font-size: 19px; }
+.cartao__dado--largo a { text-decoration: underline; text-decoration-color: var(--laranja); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cartao__grande { display: block; font-family: var(--f-titulo); font-size: clamp(44px, 8vw, 64px); line-height: 1; letter-spacing: -0.02em; margin-bottom: 4px; }
+.cartao__seta { align-self: center; padding-bottom: 8px; }
+.cartao__seta svg { width: 100%; height: auto; fill: none; stroke: var(--laranja); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cartao__canhoto { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 22px 20px; border-top: 2px dashed var(--preto); font-weight: 700; font-size: 15px; }
+.cartao__canhoto img { width: 96px; height: auto; margin-bottom: 8px; }
+.cartao__barras { height: 48px; margin-top: 14px; background: repeating-linear-gradient(90deg, var(--preto) 0 2px, transparent 2px 5px, var(--preto) 5px 9px, transparent 9px 11px, var(--preto) 11px 12px, transparent 12px 16px); }
+/* Os "furos" do picote */
+.cartao__canhoto::before, .cartao__canhoto::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--branco); border: 2px solid var(--preto); }
+.cartao__canhoto::before { left: -14px; clip-path: inset(0 0 0 50%); }
+.cartao__canhoto::after { right: -14px; clip-path: inset(0 50% 0 0); }
+@media (min-width: 760px) {
+  .cartao { grid-template-columns: minmax(0, 1fr) 230px; }
+  .cartao__corpo { padding: 28px 32px 30px; }
+  .cartao__canhoto { border-top: 0; border-left: 2px dashed var(--preto); padding: 28px 24px; justify-content: flex-start; }
+  .cartao__canhoto::before { top: -14px; left: -13px; clip-path: inset(50% 0 0 0); }
+  .cartao__canhoto::after { top: auto; bottom: -14px; left: -13px; right: auto; clip-path: inset(0 0 50% 0); }
+  .cartao__barras { margin-top: auto; }
+}
+
+/* Carta aos pais ---------------------------------------------------------------- */
+.carta { padding: 64px 0 40px; }
+.carta__in { display: grid; gap: 28px; }
+@media (min-width: 960px) { .carta { padding: 104px 0 64px; } .carta__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } }
+
+/* Etapas ao longo de uma rota ------------------------------------------------------ */
+.etapas { padding: 24px 0 72px; }
+.etapas__in { position: relative; }
+.etapas__linha { position: absolute; z-index: 0; top: 70px; bottom: 120px; left: calc(var(--margem) + 21px); width: 2px; background: repeating-linear-gradient(180deg, var(--cinza-escuro) 0 8px, transparent 8px 16px); }
+.etapas__feito { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--laranja); }
+.etapas__ave { position: absolute; left: 50%; top: 0; width: 46px; max-width: none; height: auto; transform: translate(-50%, -30%) rotate(-24deg); pointer-events: none; }
+.etapa { position: relative; z-index: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 18px; padding: 40px 0 48px; scroll-margin-top: 8px; }
+.etapa__n {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--branco); border: 2px solid var(--preto);
+  font-family: var(--f-titulo); font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: -0.02em;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+}
+.etapa.passou .etapa__n { background: var(--laranja); border-color: var(--laranja); color: var(--branco); }
+.etapa__corpo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 66ch; min-width: 0; }
+.etapa__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(40px, 7vw, 72px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; margin-top: -4px; }
+.etapa__lead { font-size: 19px; line-height: 1.5; font-weight: 700; }
+.etapa__sub { align-self: stretch; margin-top: 8px; padding-top: 14px; border-top: 2px solid var(--preto); font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: 15px; line-height: 1.3; }
+.etapa__dica { padding: 14px 16px; background: var(--cinza-claro); font-size: 16px; }
+.lista { list-style: none; margin: 0; padding: 0; align-self: stretch; }
+.lista li { position: relative; padding: 12px 0 12px 28px; border-bottom: 1px solid var(--cinza-claro); }
+.lista li:last-child { border-bottom: 0; }
+.lista li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 12px; height: 4px; background: var(--laranja); }
+.atencao { padding: 16px 18px; border-left: 6px solid var(--laranja); background: var(--cinza-claro); }
+.aviso-forte { padding: 14px 16px; border: 2px solid var(--preto); }
+.regra { align-self: stretch; padding: 22px 20px; background: var(--preto); color: var(--branco); font-family: var(--f-titulo); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; letter-spacing: 0; }
+@media (min-width: 960px) {
+  .etapas__linha { left: calc(var(--margem) + 39px); }
+  .etapa { grid-template-columns: 80px minmax(0, 1fr); gap: 0 40px; padding: 64px 0 72px; }
+  .etapa__n { width: 80px; height: 80px; font-size: 40px; }
+  .etapas__ave { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .etapas__ave { display: none; } }
+
+/* Painel de horários (como um painel de embarque) ----------------------------------- */
+.painel-voo { align-self: stretch; max-width: 560px; background: var(--preto); color: var(--branco); padding: 14px 16px 16px; }
+.painel-voo__topo { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--cinza-escuro); font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: 13px; }
+.painel-voo__linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--cinza-escuro); }
+.painel-voo__linha:last-child { border-bottom: 0; padding-bottom: 0; }
+.painel-voo__rot { font-weight: 700; font-size: 17px; }
+.painel-voo__placa { font-family: var(--f-titulo); font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
+.placa { display: inline-flex; gap: 3px; }
+.placa__c {
+  display: inline-grid; place-items: center; min-width: .78em; height: 1.32em; padding: 0 .06em;
+  background: var(--cinza-escuro); color: var(--branco); position: relative; overflow: hidden;
+  font-family: var(--f-titulo); font-weight: 700; font-size: clamp(17px, 5vw, 26px); line-height: 1; letter-spacing: 0;
+}
+.placa__c::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--preto); }
+.placa__c--vazio { background: transparent; min-width: .32em; }
+.placa__c--vazio::after { display: none; }
+
+/* Seletor de idade ------------------------------------------------------------------ */
+.idade { align-self: stretch; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.idade__botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.idade__botao {
+  appearance: none; cursor: pointer; min-height: 64px; padding: 10px 12px;
+  border: 2px solid var(--preto); background: var(--branco); color: var(--preto);
+  font-family: var(--f-titulo); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em;
+  transition: background-color .15s ease, color .15s ease;
+}
+.idade__botao:hover { background: var(--cinza-claro); }
+.idade__botao[aria-pressed="true"] { background: var(--preto); color: var(--branco); }
+.idade__casos { display: grid; gap: 14px; }
+.idade__caso { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 20px; border: 2px solid var(--preto); }
+.idade__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
+.idade__caso[hidden] { display: none; }
+@media (min-width: 960px) { .idade__casos--dois { grid-template-columns: 1fr 1fr; } }
+
+/* Frase final -------------------------------------------------------------------------- */
+.chegada { position: relative; overflow: hidden; isolation: isolate; background: var(--preto); color: var(--branco); padding: 88px 0 104px; }
+.chegada__in { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 28px; }
+.chegada__texto { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(34px, 6vw, 72px); line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch; text-wrap: balance; }
+.chegada__assinatura { font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: 15px; line-height: 1.3; }
+.chegada__ave { position: absolute; z-index: 1; right: -12vw; bottom: -4%; width: clamp(160px, 42vw, 460px); opacity: .9; }
+.chegada__ave img { width: 100%; height: auto; }
+@media (min-width: 960px) { .chegada { padding: 140px 0 160px; } .chegada__ave { right: 3vw; } }
+
+/* Documentos para baixar ------------------------------------------------------------------ */
+.docs { padding: 72px 0 104px; }
+.docs__intro { margin-top: 12px; font-size: 19px; }
+.docs__lista { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--preto); }
+.doc { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 18px; padding: 22px 0; border-bottom: 1px solid var(--preto); scroll-margin-top: 16px; }
+.doc:target { outline: 3px solid var(--laranja); outline-offset: 6px; }
+.doc__icone { grid-row: span 3; position: relative; width: 48px; height: 60px; border: 2px solid var(--preto); background: var(--branco); display: grid; place-items: end center; padding-bottom: 6px; font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; font-size: 11px; letter-spacing: 0; clip-path: polygon(0 0, 70% 0, 100% 22%, 100% 100%, 0 100%); }
+.doc__icone::before { content: ""; position: absolute; right: -2px; top: -2px; width: 16px; height: 16px; background: var(--preto); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.doc__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
+.doc__texto { font-size: 16px; line-height: 1.5; max-width: 60ch; }
+.doc__acao { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.doc__meta { font-size: 14px; font-weight: 700; color: var(--cinza-escuro); }
+.doc__breve { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; background: var(--cinza-claro); font-weight: 700; font-size: 15px; }
+@media (min-width: 860px) {
+  .doc { grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 4px 28px; }
+  .doc__icone { grid-row: span 2; }
+  .doc__acao { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; justify-content: flex-end; }
+}
+
+/* Índice da viagem no preto ---------------------------------------------------------------- */
+.indice--viagem, .indice--viagem .indice__topo { background: var(--preto); }
+.indice--viagem .indice__lista > li > a:hover, .indice--viagem .indice__lista > li > a[aria-current="true"], .indice--viagem .indice__dez a:hover { color: var(--laranja); }
+.indice--viagem .indice__fechar { background: var(--branco); color: var(--preto); border-color: var(--branco); }
+
+html:not(.js) .idade__botoes { display: none; }

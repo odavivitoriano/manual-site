@@ -521,3 +521,17 @@ button { font: inherit; color: inherit; }
 html:not(.js) .barra, html:not(.js) .painel__acoes, html:not(.js) .lido, html:not(.js) #copiar-endereco, html:not(.js) .dez__ajuda { display: none; }
 html:not(.js) .rodape__in { padding-bottom: 40px; }
 html:not(.js) .sobre__e { display: none; }
+
+/* Abertura: baixar em PDF */
+.hero__pdf { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 19px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hero__pdf:hover { text-decoration-thickness: 3px; }
+
+/* Ponte para as orientações de viagem (preto) */
+.ponte { position: relative; overflow: hidden; isolation: isolate; background: var(--preto); color: var(--branco); padding: 64px 0; }
+.ponte__in { position: relative; z-index: 3; display: grid; gap: 24px; }
+.ponte__texto { display: flex; flex-direction: column; gap: 16px; max-width: 60ch; }
+.ponte__texto p { font-size: 19px; line-height: 1.5; }
+.ponte :focus-visible { outline-color: var(--branco); }
+.botao--laranja { background: var(--laranja); color: var(--branco); border-color: var(--laranja); font-size: 19px; }
+.botao--laranja:hover { background: var(--branco); color: var(--preto); border-color: var(--branco); }
+@media (min-width: 960px) { .ponte { padding: 96px 0; } .ponte__in { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 56px; } }

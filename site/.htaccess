@@ -9,6 +9,11 @@ DirectoryIndex index.html
   RewriteRule ^ https://pacificadores.org%{REQUEST_URI} [R=301,L]
   RewriteRule ^(checklist|mandamentos|local|duvidas)/?$ /paci27-manual/#$1 [R=302,NE,L]
   RewriteRule ^(10|dez)/?$ /paci27-manual/#mandamentos [R=302,NE,L]
+  # Orientações de viagem: /paci27-manual/viagem
+  RewriteRule ^viagem/$ /paci27-manual/viagem [R=301,L]
+  RewriteRule ^viagem$ viagem.html [L]
+  # PDF do manual: /paci27-manual/pdf
+  RewriteRule ^pdf/?$ /paci27-manual/downloads/Manual-do-aluno-PACI27.pdf [R=302,L]
 </IfModule>
 
 # Segurança --------------------------------------------------------------------
@@ -41,6 +46,7 @@ DirectoryIndex index.html
   </FilesMatch>
 </IfModule>
 AddType text/calendar .ics
+AddType application/pdf .pdf
 AddType image/webp .webp
 AddType image/svg+xml .svg
 

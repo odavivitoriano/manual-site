@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão de contatos PACI27</title>
+<link rel="stylesheet" href="base-impressos.css">
+<style>
+.grade { display: grid; grid-template-columns: repeat(2, 90mm); grid-auto-rows: 64mm; border-top: .5pt dashed #323537; border-left: .5pt dashed #323537; }
+.c { border-right: .5pt dashed #323537; border-bottom: .5pt dashed #323537; padding: 5mm 6mm; display: flex; flex-direction: column; gap: 1.6mm; font-size: 7.6pt; line-height: 1.3; }
+.c header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.6mm; border-bottom: 1.2pt solid #090C10; }
+.c header img { height: 4.2mm; }
+.c header b { font-size: 7pt; text-transform: uppercase; letter-spacing: .02em; }
+.c .esc { font-weight: 700; font-size: 8pt; }
+.c .tel { font-weight: 700; font-size: 10.5pt; color: #FF3300; }
+.c .sep { border-top: .6pt solid #E5E6E5; margin: .6mm 0; }
+</style></head><body>
+<div class="folha">
+  <div class="instrucao"><b>Cartão de contatos</b><span>Preencha, recorte na linha tracejada e leve um na mochila e outro na carteira.</span></div>
+  <div class="grade" id="g"></div>
+</div>
+<script>
+const card = `<div class="c">
+  <header><img src="../site/assets/img/paci27-nome-preto.svg" alt="PACI27"><b>Contatos de viagem</b></header>
+  <div class="linha"><span>Aluno(a):</span><i></i></div>
+  <div class="esc">Escola Pacificadores</div>
+  <div>Acampamento Sítio Bom Pastor. Estrada Municipal Severino de Oliveira, 2001, Canguera. Capela do Alto–SP</div>
+  <div>WhatsApp oficial da Escola: <span class="tel">(11) 91871-9519</span></div>
+  <div class="sep"></div>
+  <div class="linha"><span>Responsável:</span><i></i><span>Tel.:</span><i></i></div>
+  <div class="linha"><span>Responsável:</span><i></i><span>Tel.:</span><i></i></div>
+</div>`;
+document.getElementById("g").innerHTML = card.repeat(8);
+</script>
+</body></html>

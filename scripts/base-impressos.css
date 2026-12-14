@@ -1,0 +1,11 @@
+@font-face { font-family: "Metropolis"; src: url("../site/assets/fonts/metropolis-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Metropolis"; src: url("../site/assets/fonts/metropolis-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; font-family: "Metropolis", Arial, sans-serif; color: #090C10; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.folha { width: 210mm; height: 297mm; padding: 12mm 0 0; display: flex; flex-direction: column; align-items: center; }
+.instrucao { width: 186mm; font-size: 8.5pt; margin: 0 0 5mm; display: flex; justify-content: space-between; gap: 6mm; }
+.instrucao b { font-size: 10pt; }
+.linha { display: flex; align-items: flex-end; gap: 2mm; }
+.linha span { white-space: nowrap; }
+.linha i { flex: 1; border-bottom: .6pt solid #090C10; height: 4.2mm; }

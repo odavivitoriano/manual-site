@@ -16,6 +16,27 @@ Mesmo esquema do [lira-site](https://github.com/odavivitoriano/lira-site): cada 
 O texto vem do documento "Manual do Aluno 27" (Google Docs). Para mudar o texto, edite `site/index.html`.
 O progresso dos alunos fica só no navegador (localStorage). O único conteúdo de fora é o mapa do Google, na seção "Onde e quando".
 
+## Orientações de viagem
+
+Página própria em `site/viagem.html` (abre em `pacificadores.org/paci27-manual/viagem`), montada a partir de `scripts/viagem.tpl.html`:
+
+```
+python3 scripts/montar-viagem.py
+```
+
+O script desenha o mapa (`scripts/mapa-brasil.json`, contorno do Brasil do Natural Earth, domínio público) e monta a lista **Documentos para baixar**: cada arquivo que existe em `site/docs/` vira um botão; o que ainda não existe aparece como "Em breve". Os nomes esperados estão no próprio script (lista `DOCS`).
+
+## PDFs
+
+`site/downloads/` tem os dois manuais em A4 e `site/docs/` tem o cartão de contatos e a etiqueta de bagagem. Depois de mudar texto, gere de novo:
+
+```
+pip install playwright && playwright install chromium
+python3 scripts/montar-viagem.py && python3 scripts/gerar-pdfs.py && python3 scripts/montar-viagem.py
+```
+
+Os PDFs usam só a Metropolis (a Heading é do Adobe Fonts e a licença web não permite embuti-la no arquivo).
+
 ## Links curtos para mandar nos grupos
 
 | Link | Abre |
@@ -23,6 +44,8 @@ O progresso dos alunos fica só no navegador (localStorage). O único conteúdo 
 | `pacificadores.org/paci27-manual/checklist` | o checklist da mala |
 | `pacificadores.org/paci27-manual/mandamentos` | os Dez Mandamentos |
 | `pacificadores.org/paci27-manual/local` | onde e quando |
+| `pacificadores.org/paci27-manual/viagem` | as orientações de viagem |
+| `pacificadores.org/paci27-manual/pdf` | o manual em PDF |
 
 ## Publicação
 
