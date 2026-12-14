@@ -44,17 +44,16 @@ async def main():
               document.querySelectorAll('[data-placa]').forEach(e => { if (e.getAttribute('aria-label')) e.textContent = e.getAttribute('aria-label'); });
             }""")
             await pg.add_style_tag(content=CSS_DOC)
-            if pagina.endswith("index.html"):
-                # o manual ganha uma capa própria (scripts/capa-manual.html): a abertura do site fica de fora
-                await pg.add_style_tag(content=".topo, .hero { display: none !important; }")
+            # cada manual ganha uma capa própria (scripts/capa-*.html): a abertura do site fica de fora
+            await pg.add_style_tag(content=(".topo, .hero { display: none !important; }" if pagina.endswith("index.html") else ".topo, .rota { display: none !important; }"))
             await pg.emulate_media(media="print")
             await pg.wait_for_timeout(400)
             await pg.pdf(path=os.path.join(SITE, arquivo), format="A4", print_background=True, prefer_css_page_size=True,
                          display_header_footer=True, header_template="<span></span>", footer_template=RODAPE.format(titulo=titulo),
                          margin={"top": "18mm", "bottom": "20mm", "left": "17mm", "right": "17mm"})
-            if pagina.endswith("index.html"):
+            if True:
                 cp = await ctx.new_page()
-                await cp.goto(f"{base}/scripts/capa-manual.html", wait_until="networkidle")
+                await cp.goto(f"{base}/scripts/" + ("capa-manual.html" if pagina.endswith("index.html") else "capa-viagem.html"), wait_until="networkidle")
                 capa = os.path.join(SITE, "downloads", "_capa.pdf")
                 await cp.pdf(path=capa, format="A4", print_background=True, prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
                 await cp.close()

@@ -110,7 +110,7 @@ section, .intro, .local, .sobre, .dez__abertura, .dez__corpo, .final, .check, .d
 .cartao__dado--rota dd { font-size: 16pt !important; }
 .cartao__grande { font-family: "Metropolis", Arial, sans-serif !important; font-size: 18pt !important; }
 .cartao__barras { -webkit-print-color-adjust: exact; print-color-adjust: exact; height: 12mm !important; }
-.carta { break-before: page; }
+.carta { break-before: auto; margin-top: 8mm !important; }
 .etapas__in { display: block; }
 .etapa { display: grid !important; grid-template-columns: 9mm minmax(0, 1fr) !important; gap: 0 4mm !important; padding: 5mm 0 !important; border-bottom: 1pt solid #090C10; break-inside: auto; }
 .etapa__n { width: 9mm !important; height: 9mm !important; font-family: "Metropolis", Arial, sans-serif !important; font-size: 12pt !important; background: #FF3300 !important; border-color: #FF3300 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -151,3 +151,4 @@ section, .intro, .local, .sobre, .dez__abertura, .dez__corpo, .final, .check, .d
 .mand__texto { break-before: avoid; }
 .ponte__texto::after { content: "Leia em pacificadores.org/paci27-manual/viagem"; font-weight: 700; }
 .ponte { border-top: 1pt solid #090C10; border-bottom: 1pt solid #090C10; padding: 4mm 0 !important; }
+.sobre { break-before: page; }
