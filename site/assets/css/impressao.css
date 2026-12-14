@@ -1,0 +1,24 @@
+/* Impressão: o manual em papel, sem barra, índice nem efeitos.
+   "Imprimir" no checklist imprime só o checklist (classe so-checklist no body). */
+@page { margin: 14mm; }
+body { padding: 0 !important; font-size: 11pt; background: #fff !important; }
+.barra, .indice, .voo, .aviso, .pular, .textura, .hero__camada, .sobre__e, .dez__andorinha, .final__andorinha,
+.lido, .painel__acoes, .local__acoes, .hero__acoes, .dez__ajuda, .dez__mapa, .duvidas__acoes { display: none !important; }
+.hero, .sobre, .dez__abertura, .final, .duvidas, .rodape { background: #fff !important; color: #090C10 !important; }
+.hero__in { min-height: 0 !important; padding: 0 0 12mm !important; }
+.grito { font-size: 54pt !important; }
+.dez__dez { font-size: 120pt !important; }
+.mand__num { position: static !important; font-size: 72pt !important; clip-path: none !important; transform: none !important; }
+.mand { break-inside: avoid-page; padding: 8mm 0 !important; grid-template-columns: 1fr !important; }
+.palavra { opacity: 1 !important; }
+.painel { position: static !important; }
+.item input { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.grupo { break-inside: avoid; }
+.grupos { grid-template-columns: 1fr 1fr !important; gap: 8mm !important; }
+.item { min-height: 0 !important; padding: 2mm 0 !important; }
+.nota--destaque { background: #fff !important; color: #090C10 !important; border: 1px solid #090C10; }
+a { text-decoration: none !important; }
+
+body.so-checklist .topo, body.so-checklist main > section:not(#checklist), body.so-checklist .rodape { display: none !important; }
+body.so-checklist .check { padding: 0 !important; }
+body.so-checklist .check__grito { font-size: 36pt !important; }

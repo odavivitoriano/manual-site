@@ -1,0 +1,61 @@
+# Manual do aluno PACI27 · pacificadores.org/paci27-manual/
+# Links curtos: /paci27-manual/checklist, /paci27-manual/mandamentos, /paci27-manual/local
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /paci27-manual/
+  # Sempre HTTPS. A Locaweb atende primeiro (nginx) e avisa o Apache pelo X-Forwarded-Proto.
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^ https://pacificadores.org%{REQUEST_URI} [R=301,L]
+  RewriteRule ^(checklist|mandamentos|local|duvidas)/?$ /paci27-manual/#$1 [R=302,NE,L]
+  RewriteRule ^(10|dez)/?$ /paci27-manual/#mandamentos [R=302,NE,L]
+</IfModule>
+
+# Segurança --------------------------------------------------------------------
+# Arquivos que começam com "." ou "_" (ex.: _lib.php) não são abertos pelo navegador.
+<FilesMatch "^[._]">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Strict-Transport-Security "max-age=15552000"
+  # Só scripts do próprio site; fontes do Adobe Fonts. Nada é enviado para fora.
+  <FilesMatch "\.html$">
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://use.typekit.net https://p.typekit.net; font-src 'self' https://use.typekit.net data:; img-src 'self' data: https://p.typekit.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  </FilesMatch>
+  <FilesMatch "\.ics$">
+    Header set Content-Disposition "attachment; filename=PACI27.ics"
+  </FilesMatch>
+</IfModule>
+AddType text/calendar .ics
+AddType image/webp .webp
+AddType image/svg+xml .svg
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json image/svg+xml text/calendar
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
