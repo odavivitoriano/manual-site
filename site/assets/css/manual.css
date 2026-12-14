@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--f-titulo); font-weight: 700;
   font-size: clamp(44px, 8vw, 88px); text-wrap: balance; line-height: 1.1; letter-spacing: -0.02em; }
 .texto { display: flex; flex-direction: column; gap: 18px; max-width: 62ch; }
-.texto__lead { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); text-wrap: pretty; line-height: 1.2; letter-spacing: -0.02em; }
+.texto__lead { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); text-wrap: pretty; line-height: 1.2; letter-spacing: 0; }
 .texto--claro { color: var(--branco); }
 .link-texto { font-weight: 700; text-decoration: underline; text-decoration-color: var(--laranja); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .link-texto:hover { text-decoration-color: currentColor; }
@@ -113,6 +113,7 @@ button { font: inherit; color: inherit; }
 .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--laranja); color: var(--branco); }
 .hero__in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding-top: 28px; padding-bottom: 48px; min-height: calc(100svh - 92px); justify-content: flex-end; }
 .hero__titulo { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.hero__nome { width: clamp(84px, 11vw, 120px); height: auto; }
 .hero__rotulo {
   font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
   font-size: 19px; line-height: 1.2; letter-spacing: 0; }
@@ -128,7 +129,7 @@ button { font: inherit; color: inherit; }
 .intro__abre { container-type: inline-size; }
 .intro__abre .grito { font-size: 14cqi; }
 .intro__versiculo { max-width: 30ch; display: flex; flex-direction: column; gap: 6px; }
-.intro__versiculo blockquote { margin: 0; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+.intro__versiculo blockquote { margin: 0; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: 0; }
 .intro__versiculo figcaption { font-weight: 700; font-size: 19px; }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__data { font-weight: 700; font-size: 19px; line-height: 1.35; }
@@ -149,14 +150,14 @@ button { font: inherit; color: inherit; }
 
 /* Entrada da abertura (só com JS e sem "reduzir movimento") */
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero__rotulo, .js .intro__versiculo, .js .hero__acoes, .js .hero__data { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--curva), transform .6s var(--curva); }
+  .js .hero__nome, .js .intro__versiculo, .js .hero__acoes, .js .hero__data { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--curva), transform .6s var(--curva); }
   .js .hero .grito__linha + .grito__linha { transition-delay: .14s; }
   .js .grito__linha { opacity: 0; transform: translateY(.18em); transition: opacity .5s var(--curva), transform .7s var(--curva); }
   .js .grito__o { max-width: 0; opacity: 0; transition: max-width .32s var(--curva), opacity .2s linear; transition-delay: calc(.55s + var(--i) * .09s); }
   .js .grito__ex { opacity: 0; transform: translateY(-.35em) scale(.6); transition: opacity .2s linear, transform .45s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(1.05s + var(--i) * .08s); }
   .js .hero__andorinha { opacity: 0; transform: translate(38vw, -18vh) rotate(-14deg) scale(.7); transition: opacity .5s linear, transform 1.6s var(--curva); transition-delay: .35s; }
 
-  .js .pronto .hero__rotulo, .js .pronto .intro__versiculo, .js .pronto .hero__acoes, .js .pronto .hero__data,
+  .js .pronto .hero__nome, .js .pronto .intro__versiculo, .js .pronto .hero__acoes, .js .pronto .hero__data,
   .js .pronto .grito__linha { opacity: 1; transform: none; }
   .js .pronto .grito__o { max-width: .7em; opacity: 1; }
   .js .pronto .grito__ex { opacity: 1; transform: none; }
@@ -294,7 +295,7 @@ button { font: inherit; color: inherit; }
 .mand__lista li { position: relative; padding: 12px 0 12px 28px; border-bottom: 1px solid var(--cinza-claro); }
 .mand__lista li:last-child { border-bottom: 0; }
 .mand__lista li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 12px; height: 4px; background: var(--laranja); }
-.mand__citacao { font-family: var(--f-titulo); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+.mand__citacao { font-family: var(--f-titulo); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: 0; }
 .mand__citacao cite { display: block; margin-top: 6px; font: 700 15px/1.3 var(--f-texto); font-style: normal; color: var(--cinza-escuro); }
 
 .lido {
