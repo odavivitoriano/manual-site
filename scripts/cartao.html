@@ -1,33 +1,45 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão de contatos PACI27</title>
 <link rel="stylesheet" href="base-impressos.css">
 <style>
-.grade { display: grid; grid-template-columns: repeat(2, 90mm); grid-auto-rows: 64mm; border-top: .5pt dashed #323537; border-left: .5pt dashed #323537; }
-.c { border-right: .5pt dashed #323537; border-bottom: .5pt dashed #323537; padding: 5mm 6mm; display: flex; flex-direction: column; gap: 1.6mm; font-size: 7.6pt; line-height: 1.3; }
+.folha { padding-top: 9mm; }
+.instrucao { margin-bottom: 4mm; }
+.grade { display: grid; grid-template-columns: repeat(2, 93mm); grid-auto-rows: 90mm; border-top: .5pt dashed #323537; border-left: .5pt dashed #323537; }
+.c { border-right: .5pt dashed #323537; border-bottom: .5pt dashed #323537; padding: 4.4mm 6.5mm 3mm; display: flex; flex-direction: column; font-size: 7.8pt; line-height: 1.3; overflow: hidden; }
 .c header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.6mm; border-bottom: 1.2pt solid #090C10; }
-.c header img { height: 4.2mm; }
+.c header img { height: 4.4mm; }
 .c header b { font-size: 7pt; text-transform: uppercase; letter-spacing: .02em; }
-.c .esc { font-weight: 700; font-size: 8pt; }
+.c .aluno { margin-top: 2.4mm; }
+.c .esc { font-weight: 700; font-size: 8.2pt; margin-top: 2.4mm; }
+.c .end { margin-top: .4mm; }
 .c .tel { font-weight: 700; font-size: 10.5pt; color: #FF3300; }
-.c .resp { display: flex; flex-direction: column; gap: .4mm; }
-.c .resp .linha i { height: 3.6mm; }
-.c .resp + .resp { margin-top: 1.2mm; }
-.c .sep { border-top: .6pt solid #E5E6E5; margin: .6mm 0; }
+.c .wpp { margin-top: .8mm; }
+.c .sep { border-top: .6pt solid #E5E6E5; margin: 2.2mm 0 0; }
+.c .contato { margin-top: 1.6mm; display: flex; flex-direction: column; gap: .5mm; }
+.c .contato + .contato { margin-top: 2mm; }
+.c .linha i { height: 6.6mm; }
+.c .linha .f { width: 15mm; }
+.c .linha small { font-size: 6.4pt; color: #323537; margin-left: 1mm; }
 </style></head><body>
 <div class="folha">
   <div class="instrucao"><b>Cartão de contatos</b><span>Preencha, recorte na linha tracejada e leve um na mochila e outro na carteira.</span></div>
   <div class="grade" id="g"></div>
 </div>
 <script>
+const contato = `<div class="contato">
+    <div class="linha"><span class="f">Nome:</span><i></i></div>
+    <div class="linha"><span>Quem é? <small>Responsável, líder, pastor…</small></span><i></i></div>
+    <div class="linha"><span class="f">Telefone:</span><i></i></div>
+  </div>`;
 const card = `<div class="c">
   <header><img src="../site/assets/img/paci27-nome-preto.svg" alt="PACI27"><b>Contatos de viagem</b></header>
-  <div class="linha"><span>Aluno(a):</span><i></i></div>
+  <div class="aluno"><div class="linha"><span class="f">Aluno(a):</span><i></i></div></div>
   <div class="esc">Escola Pacificadores</div>
-  <div>Acampamento Sítio Bom Pastor. Estrada Municipal Severino de Oliveira, 2001, Canguera. Capela do Alto–SP</div>
-  <div>WhatsApp oficial da Escola: <span class="tel">(11) 91871-9519</span></div>
+  <div class="end">Acampamento Sítio Bom Pastor. Estrada Municipal Severino de Oliveira, 2001, Canguera. Capela do Alto–SP</div>
+  <div class="wpp">WhatsApp oficial da Escola: <span class="tel">(11) 91871-9519</span></div>
   <div class="sep"></div>
-  <div class="resp"><div class="linha"><span>Responsável:</span><i></i></div><div class="linha"><span>Telefone:</span><i></i></div></div>
-  <div class="resp"><div class="linha"><span>Responsável:</span><i></i></div><div class="linha"><span>Telefone:</span><i></i></div></div>
+  ${contato}
+  ${contato}
 </div>`;
-document.getElementById("g").innerHTML = card.repeat(8);
+document.getElementById("g").innerHTML = card.repeat(6);
 </script>
 </body></html>
