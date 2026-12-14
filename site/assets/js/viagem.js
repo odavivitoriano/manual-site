@@ -77,7 +77,9 @@
     var vh = window.innerHeight;
     if (hero && plano && !calmo) {
       var r = hero.getBoundingClientRect();
-      var t = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height * 0.8)));
+      // o zoom termina cedo, enquanto Capela do Alto ainda está no meio da tela
+      var y = window.scrollY || window.pageYOffset;
+      var t = Math.max(0, Math.min(1, y / Math.max(1, r.height * 0.32)));
       plano.style.setProperty("--t", t.toFixed(4));
     }
     if (linha && feito) {

@@ -63,6 +63,31 @@
     } else { introAbre.classList.add("pronto"); }
   }
 
+  // O grito da introdução ocupa a largura da coluna sem passar da margem:
+  // mede o texto na fonte que carregou de fato e ajusta o tamanho
+  var gritoIntro = $(".intro__abre .grito");
+  if (introAbre && gritoIntro) {
+    var cabe = function () {
+      var med = document.createElement("span");
+      med.className = "grito";
+      med.setAttribute("aria-hidden", "true");
+      med.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;display:block;width:max-content;white-space:nowrap;font-size:100px";
+      med.textContent = gritoIntro.textContent.replace(/\s+/g, "");
+      introAbre.appendChild(med);
+      var w = med.getBoundingClientRect().width;
+      introAbre.removeChild(med);
+      var livre = introAbre.clientWidth;
+      if (w > 0 && livre > 0) gritoIntro.style.fontSize = Math.floor(100 * livre / w * 0.98) + "px";
+    };
+    cabe();
+    var cabePedido = false;
+    window.addEventListener("resize", function () { if (!cabePedido) { cabePedido = true; requestAnimationFrame(function () { cabePedido = false; cabe(); }); } });
+    if (document.fonts) {
+      if (document.fonts.ready) document.fonts.ready.then(cabe);
+      if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", cabe);
+    }
+  }
+
   // ---------- contagem até o check-in (10/01/2027, 14h em Brasília)
   var contagem = $("#contagem");
   if (contagem) {

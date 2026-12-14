@@ -94,6 +94,11 @@ button { font: inherit; color: inherit; }
 .botao--contorno-escuro { background: transparent; color: var(--preto); }
 .botao--contorno-escuro:hover { background: var(--preto); color: var(--branco); }
 .botao--grande { min-height: 64px; font-size: 19px; }
+.botao__icone { flex: none; width: 24px; height: 24px; fill: currentColor; transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .botao--viagem .botao__icone { transition: transform .35s var(--curva); }
+  .botao--viagem:hover .botao__icone { transform: rotate(90deg) translateY(-4px); }
+}
 
 .link {
   appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
@@ -127,7 +132,7 @@ button { font: inherit; color: inherit; }
 .intro__abre .grito__linha:last-child { color: var(--laranja); }
 /* O grito ocupa a largura da coluna sem passar da margem, em qualquer tela */
 .intro__abre { container-type: inline-size; }
-.intro__abre .grito { font-size: 14cqi; }
+.intro__abre .grito { font-size: 12.5cqi; }
 .intro__versiculo { max-width: 30ch; display: flex; flex-direction: column; gap: 6px; }
 .intro__versiculo blockquote { margin: 0; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: 0; }
 .intro__versiculo figcaption { font-weight: 700; font-size: 19px; }
@@ -535,3 +540,8 @@ html:not(.js) .sobre__e { display: none; }
 .botao--laranja { background: var(--laranja); color: var(--branco); border-color: var(--laranja); font-size: 19px; }
 .botao--laranja:hover { background: var(--branco); color: var(--preto); border-color: var(--branco); }
 @media (min-width: 960px) { .ponte { padding: 96px 0; } .ponte__in { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 56px; } }
+
+/* O "10" (mascote dos Dez Mandamentos) no lugar da andorinha, como adesivo */
+.dez__mascote { top: 36px; right: 2vw; width: clamp(150px, 42vw, 460px); transform: translate3d(0, calc(var(--r, 0) * -10vh), 0) rotate(6deg); }
+@media (min-width: 960px) { .dez__mascote { top: 7%; right: 4vw; width: clamp(300px, 30vw, 460px); } }
+@media (prefers-reduced-motion: reduce) { .dez__mascote { transform: rotate(6deg); } }
