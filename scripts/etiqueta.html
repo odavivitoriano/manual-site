@@ -1,34 +1,36 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiqueta de bagagem PACI27</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiqueta adesiva de bagagem PACI27</title>
 <link rel="stylesheet" href="base-impressos.css">
 <style>
-.grade { display: grid; grid-template-columns: repeat(3, 60mm); gap: 6mm; }
-.t { position: relative; height: 122mm; border: 1pt solid #090C10; border-radius: 0 0 4mm 4mm; clip-path: polygon(12mm 0, calc(100% - 12mm) 0, 100% 12mm, 100% 100%, 0 100%, 0 12mm); display: flex; flex-direction: column; overflow: hidden; }
-.t::before { content: ""; position: absolute; left: 50%; top: 6mm; width: 7mm; height: 7mm; margin-left: -3.5mm; border-radius: 50%; border: 1pt solid #090C10; background: #fff; z-index: 2; }
-.topo { background: #FF3300; color: #fff; padding: 16mm 5mm 5mm; border-bottom: 1pt solid #090C10; }
-.topo img { height: 5mm; filter: brightness(0) invert(1); display: block; margin-bottom: 3mm; }
-.topo b { display: block; font-size: 16pt; line-height: 1.1; }
-.corpo { padding: 5mm; display: flex; flex-direction: column; gap: 5mm; font-size: 8pt; flex: 1; }
-.linha { flex-direction: column; align-items: stretch; gap: 1mm; }
-.linha i { height: 6mm; }
-.pe { margin-top: auto; font-size: 7pt; line-height: 1.35; border-top: .6pt solid #090C10; padding-top: 2mm; }
+.grade { display: grid; grid-template-columns: repeat(2, 92mm); gap: 5mm 6mm; }
+.t { height: 62mm; border: 1pt solid #090C10; border-radius: 3.5mm; display: flex; flex-direction: column; overflow: hidden; }
+.topo { background: #FF3300; padding: 3.2mm 5mm; display: flex; align-items: center; justify-content: space-between; border-bottom: 1pt solid #090C10; }
+.topo img { height: 5.4mm; display: block; }
+.topo span { color: #fff; font-weight: 700; font-size: 8pt; }
+.corpo { padding: 2.5mm 5mm 3mm; display: flex; flex-direction: column; gap: 1.5mm; font-size: 7.5pt; flex: 1; }
+.linha { flex-direction: column; align-items: stretch; gap: 0; }
+.linha i { height: 8.4mm; flex: none; }
+.duas { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5mm; }
+.pe { margin-top: auto; font-size: 7.2pt; line-height: 1.3; white-space: nowrap; }
 .pe strong { color: #FF3300; }
-.dica { width: 192mm; font-size: 8pt; margin-top: 6mm; color: #323537; }
+.dica { width: 190mm; font-size: 8pt; margin-top: 5mm; color: #323537; }
 </style></head><body>
 <div class="folha">
-  <div class="instrucao"><b>Etiqueta de bagagem</b><span>Imprima, preencha, recorte e prenda na alça da mala com fita ou barbante.</span></div>
+  <div class="instrucao"><b>Etiqueta adesiva de bagagem</b><span>Imprima, preencha com letra de forma, recorte e cole na mala.</span></div>
   <div class="grade" id="g"></div>
-  <p class="dica">Dica: cole fita adesiva transparente por cima para a etiqueta aguentar a viagem.</p>
+  <p class="dica">Dica: depois de colar, cubra a etiqueta inteira com fita adesiva transparente. Assim ela não rasga nem descola na viagem.</p>
 </div>
 <script>
 const t = `<div class="t">
-  <div class="topo"><img src="../site/assets/img/paci27-nome-preto.svg" alt="PACI27"><b>Bagagem de</b></div>
+  <div class="topo"><img src="../site/assets/img/paci27-nome-branco.svg" alt="PACI27"><span>Escola Pacificadores</span></div>
   <div class="corpo">
     <div class="linha"><span>Nome completo</span><i></i><i></i></div>
-    <div class="linha"><span>Telefone</span><i></i></div>
-    <div class="linha"><span>Cidade e estado</span><i></i></div>
-    <div class="pe">Escola Pacificadores<br>WhatsApp: <strong>(11) 91871-9519</strong></div>
+    <div class="duas">
+      <div class="linha"><span>Telefone</span><i></i></div>
+      <div class="linha"><span>Cidade e estado</span><i></i></div>
+    </div>
+    <div class="pe"><span>WhatsApp da Escola: <strong>(11) 91871-9519</strong></span></div>
   </div>
 </div>`;
-document.getElementById("g").innerHTML = t.repeat(6);
+document.getElementById("g").innerHTML = t.repeat(8);
 </script>
 </body></html>

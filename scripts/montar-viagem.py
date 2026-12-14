@@ -22,7 +22,7 @@ DOCS = [
     ("doc-autorizacao-14", "Autorização de viagem (14 e 15 anos)", "Modelo para viagem nacional desacompanhada. Precisa de firma reconhecida em cartório; as companhias aéreas não aceitam a assinatura pelo aplicativo do GOV.", "docs/Autorizacao-de-viagem-14-e-15-anos.pdf", "PDF, A4"),
     ("doc-autorizacao-16", "Autorização dos responsáveis (16 e 17 anos)", "Autoriza a participação na Escola, a recepção, a hospedagem e o atendimento em emergências. Não precisa de cartório e pode ser enviada digitalmente.", "docs/Autorizacao-dos-responsaveis-16-e-17-anos.pdf", "PDF, A4"),
     ("doc-cartao", "Cartão de contatos", "Endereço e telefone da Escola, com espaço para os telefones dos responsáveis. Imprima, recorte e leve na mochila.", "docs/Cartao-de-contatos-PACI27.pdf", "PDF, A4"),
-    ("doc-etiqueta", "Etiqueta de bagagem", "Para identificar a mala com nome completo e telefone. Imprima, recorte e prenda na alça.", "docs/Etiqueta-de-bagagem-PACI27.pdf", "PDF, A4"),
+    ("doc-etiqueta", "Etiqueta adesiva de bagagem", "Para identificar a mala com nome completo e telefone. Imprima, preencha, recorte, cole na mala e cubra com fita transparente.", "docs/Etiqueta-de-bagagem-PACI27.pdf", "PDF, A4"),
 ]
 itens = []
 for id_, titulo, texto, arq, fmt in DOCS:
