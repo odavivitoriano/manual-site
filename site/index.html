@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/axg7oyu.css">
 <link rel="preload" href="assets/fonts/metropolis-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/manual.css?v=3">
+<link rel="stylesheet" href="assets/css/manual.css?v=11">
 <script src="assets/js/js.js"></script>
-<link rel="stylesheet" href="assets/css/impressao.css?v=2" media="print">
+<link rel="stylesheet" href="assets/css/impressao.css?v=4" media="print">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -44,18 +44,13 @@
   <!-- Abertura ----------------------------------------------------------- -->
   <section class="hero" id="inicio" data-capitulo="Boas-vindas" aria-labelledby="hero-titulo">
     <div class="hero__camada hero__camada--andorinha" aria-hidden="true">
-      <img class="hero__andorinha" src="assets/img/andorinha-voando-branca.svg" alt="" width="88" height="112">
+      <img class="hero__andorinha" src="assets/img/andorinha-voando.svg" alt="" width="88" height="112">
     </div>
     <div class="wrap hero__in">
       <h1 class="hero__titulo" id="hero-titulo">
-        <span class="hero__rotulo">Manual do aluno</span>
-        <span class="sr">Pacificadores!</span>
-        <span class="grito" aria-hidden="true"><span class="grito__linha">Pacifica</span><span class="grito__linha">d<span class="grito__o">o</span><span class="grito__o">o</span><span class="grito__o">o</span><span class="grito__o">o</span><span class="grito__o">o</span>res<span class="grito__ex">!</span><span class="grito__ex">!</span><span class="grito__ex">!</span></span></span>
+        <span class="hero__rotulo">PACI27 Crer&amp;Ser</span>
+        <span class="grito grito--titulo"><span class="grito__linha">Manual</span> <span class="grito__linha">do aluno</span></span>
       </h1>
-      <figure class="hero__versiculo">
-        <blockquote><p>“O inexperiente acredita em qualquer coisa, mas o homem prudente vê bem onde pisa.”</p></blockquote>
-        <figcaption>Pv 14:15, NVI</figcaption>
-      </figure>
       <div class="hero__acoes">
         <a class="botao botao--preto" href="#boas-vindas">Começar a leitura</a>
         <a class="botao botao--contorno-branco" href="#checklist">Ir para o checklist</a>
@@ -67,6 +62,15 @@
 
   <!-- Introdução ---------------------------------------------------------- -->
   <section class="intro" id="boas-vindas" data-capitulo="Boas-vindas" aria-labelledby="intro-titulo">
+    <div class="wrap">
+      <div class="intro__abre">
+        <p class="intro__grito"><span class="sr">Pacificadores!</span><span class="grito" aria-hidden="true"><span class="grito__linha">Pacificad<span class="grito__o">o</span><span class="grito__o">o</span><span class="grito__o">o</span><span class="grito__o">o</span><span class="grito__o">o</span>res<span class="grito__ex">!</span><span class="grito__ex">!</span><span class="grito__ex">!</span></span></span></p>
+        <figure class="intro__versiculo">
+          <blockquote><p>“O inexperiente acredita em qualquer coisa, mas o homem prudente vê bem onde pisa.”</p></blockquote>
+          <figcaption>Pv 14:15, NVI</figcaption>
+        </figure>
+      </div>
+    </div>
     <div class="wrap intro__grade">
       <h2 class="titulo-secao" id="intro-titulo">Antes de tudo, leia com atenção</h2>
       <div class="texto">
@@ -101,6 +105,9 @@
           <dd><span class="dado__grande">22/01</span> até as 14:00</dd>
         </div>
       </dl>
+      <div class="local__mapa">
+        <iframe src="https://www.google.com/maps?q=Estrada+Municipal+Severino+de+Oliveira%2C+2001%2C+Canguera%2C+Capela+do+Alto+-+SP&amp;z=15&amp;hl=pt-BR&amp;output=embed" title="Mapa do Acampamento Sítio Bom Pastor, em Capela do Alto-SP" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
       <div class="local__acoes">
         <a class="botao botao--preto" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada+Municipal+Severino+de+Oliveira%2C+2001%2C+Canguera%2C+Capela+do+Alto+-+SP" target="_blank" rel="noopener">Abrir no mapa</a>
         <button class="botao botao--contorno-escuro" type="button" id="copiar-endereco">Copiar endereço</button>
@@ -111,7 +118,7 @@
 
   <!-- A Missão AMME e a Escola ------------------------------------------- -->
   <section class="sobre" id="sobre" data-capitulo="A AMME e a Escola" aria-labelledby="amme-titulo">
-    <div class="sobre__e" aria-hidden="true"><img src="assets/img/e-3d.webp" alt="" width="614" height="900" loading="lazy"></div>
+    <div class="sobre__e" aria-hidden="true"><div class="e3d" id="e3d"><div class="e3d__giro"></div></div></div>
     <div class="wrap sobre__in">
       <article class="sobre__bloco" aria-labelledby="amme-titulo">
         <h2 class="titulo-secao" id="amme-titulo">A Missão AMME</h2>
@@ -142,6 +149,14 @@
         <div class="texto texto--claro">
           <p>A Escola é integralmente baseada na Teologia Bíblica, utiliza metodologias altamente participativas e estimula seis competências básicas: Aquisição; Organização; Priorização; Conexão; Aplicação; Continuação. Centenas de alunos têm se beneficiado da Escola e, nesta edição, certamente a boa mão do Senhor estará novamente conosco.</p>
         </div>
+        <ol class="competencias" aria-label="As seis competências básicas, em sequência">
+          <li style="--i:0"><span class="competencias__n" aria-hidden="true">01</span>Aquisição</li>
+          <li style="--i:1"><span class="competencias__n" aria-hidden="true">02</span>Organização</li>
+          <li style="--i:2"><span class="competencias__n" aria-hidden="true">03</span>Priorização</li>
+          <li style="--i:3"><span class="competencias__n" aria-hidden="true">04</span>Conexão</li>
+          <li style="--i:4"><span class="competencias__n" aria-hidden="true">05</span>Aplicação</li>
+          <li style="--i:5"><span class="competencias__n" aria-hidden="true">06</span>Continuação</li>
+        </ol>
       </article>
     </div>
     <div class="textura" aria-hidden="true"></div>
@@ -150,7 +165,7 @@
   <!-- Os Dez Mandamentos ------------------------------------------------- -->
   <section class="dez" id="mandamentos" data-capitulo="Os Dez Mandamentos" aria-labelledby="dez-titulo">
     <div class="dez__abertura">
-      <div class="dez__andorinha" aria-hidden="true"><img src="assets/img/andorinha-planando-branca.svg" alt="" width="91" height="86"></div>
+      <div class="dez__andorinha" aria-hidden="true"><img src="assets/img/andorinha-voando.svg" alt="" width="88" height="112"></div>
       <div class="wrap dez__abertura-in">
         <p class="dez__dez" aria-hidden="true">10</p>
         <h2 class="dez__titulo" id="dez-titulo">Os Dez Mandamentos</h2>
@@ -409,7 +424,7 @@
   <!-- Palavra final ------------------------------------------------------ -->
   <section class="final" id="palavra-final" data-capitulo="Palavra final" aria-labelledby="final-titulo">
     <div class="wrap final__in">
-      <h2 class="titulo-secao" id="final-titulo">Palavra final</h2>
+      <h2 class="sr" id="final-titulo">Palavra final</h2>
       <p class="final__texto" id="final-texto">Este manual não substitui o que você aprenderá em ética bíblica. Ele aplica os Dez Mandamentos à vida diária da Escola, para que todos possam aprender, crescer e servir com alegria. Ao guardar essas orientações, você estará preparado para receber o que Deus reservou para sua vida e para construir amizades em Cristo que podem durar para sempre.</p>
       <p class="final__assinatura">Pacificadores 2027<br>Missão AMME</p>
     </div>
@@ -581,7 +596,7 @@
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__in">
-      <img class="rodape__assinatura" src="assets/img/assinatura-branca.svg" alt="PACI27" width="48" height="50">
+      <div class="rodape__assinatura rodape__e" aria-hidden="true"><div class="e3d"><div class="e3d__giro"><img class="e3d__camada" src="assets/img/e-laranja.svg" alt="" draggable="false"></div></div></div>
       <div class="rodape__texto">
         <p class="rodape__forte">Manual do aluno do PACI27, de 10 a 22 de janeiro de 2027.</p>
         <p>A Escola Pacificadores é realizada pela Missão AMME.</p>
@@ -641,6 +656,6 @@
 <div class="voo" id="voo" aria-hidden="true"><img src="assets/img/andorinha-voando.svg" alt="" width="88" height="112"></div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/manual.js?v=3"></script>
+<script src="assets/js/manual.js?v=7"></script>
 </body>
 </html>

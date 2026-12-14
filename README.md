@@ -14,7 +14,7 @@ Mesmo esquema do [lira-site](https://github.com/odavivitoriano/lira-site): cada 
 - Barra de capítulo fixa embaixo com progresso e um **Índice** em tela cheia
 
 O texto vem do documento "Manual do Aluno 27" (Google Docs). Para mudar o texto, edite `site/index.html`.
-Nada é enviado para fora: o progresso dos alunos fica só no navegador (localStorage).
+O progresso dos alunos fica só no navegador (localStorage). O único conteúdo de fora é o mapa do Google, na seção "Onde e quando".
 
 ## Links curtos para mandar nos grupos
 

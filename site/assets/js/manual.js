@@ -52,6 +52,17 @@
     setTimeout(vai, 900); // não espera demais pelas fontes
   } else { requestAnimationFrame(abre); }
 
+  // Introdução: o "Pacificadooooores!!!" estica quando entra na tela
+  var introAbre = $(".intro__abre");
+  if (introAbre) {
+    if ("IntersectionObserver" in window && !calmo) {
+      var ioIntro = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { introAbre.classList.add("pronto"); ioIntro.disconnect(); } });
+      }, { rootMargin: "0px 0px -20% 0px" });
+      ioIntro.observe(introAbre);
+    } else { introAbre.classList.add("pronto"); }
+  }
+
   // ---------- contagem até o check-in (10/01/2027, 14h em Brasília)
   var contagem = $("#contagem");
   if (contagem) {
@@ -213,6 +224,66 @@
     });
   });
 
+  // ---------- "&" em 3D: arraste para girar, toque para um giro, acompanha o cursor
+  $$(".e3d").forEach(function (e3d) {
+    var giro = $(".e3d__giro", e3d), N3 = 30, h3 = "";
+    for (var c3 = 0; c3 < N3; c3++) {
+      var ponta = c3 === 0 || c3 === N3 - 1;
+      h3 += '<img class="e3d__camada" src="assets/img/' + (ponta ? "e-laranja.svg" : "e-laranja-lado.svg") + '" alt="" draggable="false" style="--k:' + (c3 / (N3 - 1) - 0.5).toFixed(4) + '">';
+    }
+    giro.innerHTML = h3;
+    var REP_Y = -22, REP_X = 8;
+    var ry = REP_Y, rx = REP_X, vy = 0, olhaX = 0, olhaY = 0;
+    var arrasta = false, ultX = 0, andou = 0, ativo3 = false, visto3 = !("IntersectionObserver" in window);
+    var limita = function (v) { return Math.max(-1, Math.min(1, v)); };
+    var perto = function (alvo) { return alvo + 360 * Math.round((ry - alvo) / 360); };
+    var passo = function (t) {
+      if (!arrasta) {
+        ry += vy; vy *= 0.95;
+        if (Math.abs(vy) < 0.4) {
+          var alvo = REP_Y + olhaY * 30 + (calmo ? 0 : Math.sin(t / 1700) * 10);
+          ry += (perto(alvo) - ry) * 0.05;
+        }
+      }
+      rx += (REP_X - olhaX * 20 - rx) * 0.08;
+      giro.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      if (visto3 || arrasta || Math.abs(vy) > 0.05) requestAnimationFrame(passo); else ativo3 = false;
+    };
+    var liga = function () { if (!ativo3) { ativo3 = true; requestAnimationFrame(passo); } };
+    if (!visto3) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { visto3 = e.isIntersecting; if (visto3) liga(); });
+      }).observe(e3d);
+    } else { liga(); }
+    var secSobre = e3d.closest(".sobre, .rodape");
+    if (secSobre) {
+      secSobre.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || arrasta) return;
+        var r = e3d.getBoundingClientRect();
+        olhaY = limita((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2));
+        olhaX = limita((e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2));
+      });
+      secSobre.addEventListener("pointerleave", function () { olhaX = 0; olhaY = 0; });
+    }
+    e3d.addEventListener("pointerdown", function (e) {
+      arrasta = true; ultX = e.clientX; andou = 0; vy = 0;
+      try { e3d.setPointerCapture(e.pointerId); } catch (x) {}
+      liga();
+    });
+    e3d.addEventListener("pointermove", function (e) {
+      if (!arrasta) return;
+      var dx = e.clientX - ultX; ultX = e.clientX; andou += Math.abs(dx);
+      ry += dx * 0.6; vy = dx * 0.6;
+    });
+    e3d.addEventListener("pointerup", function () {
+      if (!arrasta) return;
+      arrasta = false;
+      if (calmo) vy = 0; else if (andou < 4) vy = 14; // toque rápido: um giro
+      liga();
+    });
+    e3d.addEventListener("pointercancel", function () { arrasta = false; liga(); });
+  });
+
   // ---------- Barra de capítulo + progresso + parallax
   var barra = $("#barra"), barraCap = $("#barra-capitulo"), barraProg = $("#barra-progresso");
   var capitulos = $$("[data-capitulo]");
@@ -295,6 +366,28 @@
     }, { rootMargin: "0px 0px -15% 0px" });
     mands.forEach(function (m) { io.observe(m); });
   } else { mands.forEach(function (m) { m.classList.add("visto"); }); }
+
+  // Competências: os degraus descem um a um quando aparecem
+  var comp = $(".competencias");
+  if (comp) {
+    if ("IntersectionObserver" in window && !calmo) {
+      var ioC = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { comp.classList.add("visto"); ioC.disconnect(); } });
+      }, { rootMargin: "0px 0px -15% 0px" });
+      ioC.observe(comp);
+    } else { comp.classList.add("visto"); }
+  }
+
+  // Checklist: o risco cruza "Não 3, nem 30." quando o título aparece
+  var checkGrito = $(".check__grito");
+  if (checkGrito) {
+    if ("IntersectionObserver" in window && !calmo) {
+      var ioG = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { checkGrito.classList.add("visto"); ioG.disconnect(); } });
+      }, { rootMargin: "0px 0px -20% 0px" });
+      ioG.observe(checkGrito);
+    } else { checkGrito.classList.add("visto"); }
+  }
 
   // Endereços curtos (/paci27-manual/checklist etc.) chegam com #: rola até o trecho
   if (location.hash && $(location.hash)) {
