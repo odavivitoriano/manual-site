@@ -267,8 +267,8 @@ button { font: inherit; color: inherit; }
 .dez__ajuda strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .dez__andorinha { position: absolute; z-index: 1; top: 44px; right: 3vw; width: clamp(110px, 33vw, 440px); transform: translate3d(0, calc(var(--r, 0) * -14vh), 0); }
 .dez__andorinha img { width: 100%; height: auto; }
-/* O "10" (mascote dos Dez Mandamentos) no lugar da andorinha, como adesivo */
-.dez__mascote { top: 36px; right: 2vw; width: clamp(150px, 42vw, 460px); transform: translate3d(0, calc(var(--r, 0) * -10vh), 0) rotate(6deg); }
+/* O "10" (mascote dos Dez Mandamentos) no lugar da andorinha, em SVG */
+.dez__mascote { top: 36px; right: 2vw; width: clamp(150px, 42vw, 460px); transform: translate3d(0, calc(var(--r, 0) * -10vh), 0); }
 .mapa { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 520px; }
 .mapa__n {
   position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-height: 48px;
@@ -283,7 +283,7 @@ button { font: inherit; color: inherit; }
   .dez__andorinha { top: 8%; right: 3vw; width: clamp(280px, 27vw, 420px); }
   .mapa { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 760px; }
 }
-@media (prefers-reduced-motion: reduce) { .dez__dez, .dez__andorinha { transform: none; } .dez__mascote { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .dez__dez, .dez__andorinha { transform: none; } }
 @media (min-width: 960px) { .dez__mascote { top: 7%; right: 4vw; width: clamp(300px, 30vw, 460px); } }
 
 .dez__corpo { padding-top: 8px; padding-bottom: 64px; }
