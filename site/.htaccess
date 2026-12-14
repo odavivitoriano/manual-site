@@ -1,12 +1,13 @@
-# Manual do aluno PACI27 · pacificadores.org/paci27-manual/
+# Manual do aluno PACI27 · <domínio>/paci27-manual/ (missaoamme.org provisório; depois pacificadores.org)
 # Links curtos: /paci27-manual/checklist, /paci27-manual/mandamentos, /paci27-manual/local
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /paci27-manual/
-  # Sempre HTTPS. A Locaweb atende primeiro (nginx) e avisa o Apache pelo X-Forwarded-Proto.
+  # Sempre HTTPS, no mesmo domínio em que o site foi aberto. A Locaweb atende primeiro (nginx)
+  # e avisa o Apache pelo X-Forwarded-Proto.
   RewriteCond %{HTTP:X-Forwarded-Proto} =http
-  RewriteRule ^ https://pacificadores.org%{REQUEST_URI} [R=301,L]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
   RewriteRule ^(checklist|mandamentos|local|duvidas)/?$ /paci27-manual/#$1 [R=302,NE,L]
   RewriteRule ^(10|dez)/?$ /paci27-manual/#mandamentos [R=302,NE,L]
   # Orientações de viagem: /paci27-manual/viagem
@@ -28,6 +29,11 @@ DirectoryIndex index.html
   </IfModule>
 </FilesMatch>
 
+# HSTS só no pacificadores.org: no missaoamme.org (site da Missão AMME) a decisão é de quem cuida dele.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "(^|\.)pacificadores\.org$" HSTS_PACI
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always unset X-Powered-By
   Header unset X-Powered-By
@@ -36,7 +42,7 @@ DirectoryIndex index.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set Strict-Transport-Security "max-age=15552000" env=HSTS_PACI
   # Só scripts do próprio site; fontes do Adobe Fonts. Nada é enviado para fora.
   <FilesMatch "\.html$">
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://use.typekit.net https://p.typekit.net; font-src 'self' https://use.typekit.net data:; img-src 'self' data: https://p.typekit.net; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"

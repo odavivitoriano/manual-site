@@ -4,14 +4,18 @@
 //
 // Uso no workflow (precisa de "permissions: id-token: write"):
 //   node scripts/publicar.mjs
-// Variáveis opcionais: PUBLICAR_SITE (padrão https://pacificadores.org/paci27-manual/),
-//                      PUBLICAR_TOKEN (só para testes locais; no Actions o token é pedido ao GitHub).
+// Variáveis: DOMINIO (padrão https://missaoamme.org; o site vai para <DOMINIO>/paci27-manual/),
+//            PUBLICAR_SITE (endereço completo, passa por cima do DOMINIO),
+//            PUBLICAR_TOKEN (só para testes locais; no Actions o token é pedido ao GitHub).
 // Primeira instalação numa pasta vazia: o publicar.php precisa chegar lá uma vez pelo FTP.
 import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const SITE = (process.env.PUBLICAR_SITE || "https://pacificadores.org/paci27-manual/").replace(/\/?$/, "/");
+const DOMINIO = (process.env.DOMINIO || "https://missaoamme.org").trim().replace(/\/+$/, "");
+const SITE = (process.env.PUBLICAR_SITE || `${DOMINIO}/paci27-manual/`).replace(/\/?$/, "/");
+// Nome do token (audience) que o publicar.php espera. É só um identificador, igual em qualquer
+// domínio: não muda quando o site vai para o missaoamme.org.
 const PUBLICO = "https://pacificadores.org/paci27-manual";
 const PASTA = path.resolve("site");
 const PARTE = 512 * 1024;
