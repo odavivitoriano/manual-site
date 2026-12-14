@@ -18,14 +18,14 @@ dx, dy = m["destino"]
 
 DOCS = [
     # (id, título, texto, arquivo em site/, formato)
-    ("doc-pdf", "Orientações de viagem em PDF", "Estas orientações em A4, para imprimir ou guardar.", "downloads/Orientacoes-de-viagem-PACI27.pdf", "PDF, A4"),
-    ("doc-autorizacao-14", "Autorização de viagem (14 e 15 anos)", "Modelo para viagem nacional desacompanhada. Precisa de firma reconhecida em cartório; as companhias aéreas não aceitam a assinatura pelo aplicativo do GOV.", "docs/Autorizacao-de-viagem-14-e-15-anos.pdf", "PDF, A4"),
-    ("doc-autorizacao-16", "Autorização dos responsáveis (16 e 17 anos)", "Autoriza a participação na Escola, a recepção, a hospedagem e o atendimento em emergências. Não precisa de cartório e pode ser enviada digitalmente.", "docs/Autorizacao-dos-responsaveis-16-e-17-anos.pdf", "PDF, A4"),
-    ("doc-cartao", "Cartão de contatos", "Endereço e telefone da Escola, com espaço para os telefones dos responsáveis. Imprima, recorte e leve na mochila.", "docs/Cartao-de-contatos-PACI27.pdf", "PDF, A4"),
-    ("doc-etiqueta", "Etiqueta adesiva de bagagem", "Para identificar a mala com nome completo e telefone. Imprima, preencha, recorte, cole na mala e cubra com fita transparente.", "docs/Etiqueta-de-bagagem-PACI27.pdf", "PDF, A4"),
+    ("doc-pdf", "Orientações de viagem em PDF", "Estas orientações em A4, para imprimir ou guardar.", "downloads/Orientacoes-de-viagem-PACI27.pdf", "PDF, A4", ("Opcional", "para todos os alunos e responsáveis.")),
+    ("doc-autorizacao-14", "Autorização de viagem (14 e 15 anos)", "Modelo para viagem nacional desacompanhada. Precisa de firma reconhecida em cartório; as companhias aéreas não aceitam a assinatura pelo aplicativo do GOV.", "docs/Autorizacao-de-viagem-14-e-15-anos.pdf", "PDF, A4", ("Obrigatório", "para alunos de 14 e 15 anos.")),
+    ("doc-autorizacao-16", "Autorização dos responsáveis (16 e 17 anos)", "Autoriza a participação na Escola, a recepção, a hospedagem e o atendimento em emergências. Não precisa de cartório e pode ser enviada digitalmente.", "docs/Autorizacao-dos-responsaveis-16-e-17-anos.pdf", "PDF, A4", ("Obrigatório", "para alunos de 16 e 17 anos.")),
+    ("doc-cartao", "Cartão de contatos", "Levar o endereço e os telefones no papel é obrigatório; o cartão é um modelo pronto, com o endereço da Escola e espaço para os telefones dos responsáveis. Imprima, recorte e leve na mochila.", "docs/Cartao-de-contatos-PACI27.pdf", "PDF, A4", ("Opcional", "para todos os alunos.")),
+    ("doc-etiqueta", "Etiqueta adesiva de bagagem", "Para identificar a mala com nome completo e telefone. Imprima, preencha, recorte, cole na mala e cubra com fita transparente.", "docs/Etiqueta-de-bagagem-PACI27.pdf", "PDF, A4", ("Opcional", "para todos os alunos.")),
 ]
 itens = []
-for id_, titulo, texto, arq, fmt in DOCS:
+for id_, titulo, texto, arq, fmt, (nivel, quem) in DOCS:
     caminho = os.path.join(SITE, arq)
     if os.path.isfile(caminho):
         kb = max(1, round(os.path.getsize(caminho) / 1024))
@@ -36,7 +36,7 @@ for id_, titulo, texto, arq, fmt in DOCS:
     itens.append(f'''        <li class="doc" id="{id_}">
           <span class="doc__icone" aria-hidden="true">PDF</span>
           <h3 class="doc__titulo">{html.escape(titulo)}</h3>
-          <p class="doc__texto">{html.escape(texto)}</p>
+          <p class="doc__texto"><span class="doc__nivel doc__nivel--{'obrig' if nivel == 'Obrigatório' else 'opc'}">{nivel}</span> <span class="doc__quem">{html.escape(quem[0].upper() + quem[1:])}</span><br>{html.escape(texto)}</p>
           <div class="doc__acao">{acao}</div>
         </li>''')
 

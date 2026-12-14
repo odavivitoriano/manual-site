@@ -207,6 +207,10 @@
 .doc__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
 .doc__texto { font-size: 16px; line-height: 1.5; max-width: 60ch; }
 .doc__acao { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.doc__nivel { display: inline-block; padding: 1px 9px; font-size: 14px; font-weight: 700; line-height: 1.5; border: 2px solid var(--preto); }
+.doc__nivel--obrig { background: var(--preto); color: var(--branco); }
+.doc__nivel--opc { background: var(--branco); color: var(--preto); }
+.doc__quem { font-weight: 700; }
 .doc__meta { font-size: 14px; font-weight: 700; color: var(--cinza-escuro); }
 .doc__breve { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; background: var(--cinza-claro); font-weight: 700; font-size: 15px; }
 @media (min-width: 860px) {
