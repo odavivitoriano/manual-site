@@ -354,15 +354,15 @@ button { font: inherit; color: inherit; }
 /* O risco laranja cruza "Não 3," e depois "nem 30." quando o título entra na tela */
 .check__grito span:nth-child(2)::after, .check__grito span:nth-child(3)::after {
   content: ""; position: absolute; left: -.04em; right: -.04em; top: 54%; height: .08em; margin-top: -.04em;
-  background: var(--laranja); transform-origin: left center;
+  background: var(--laranja); transform-origin: left center; transform: rotate(-1.5deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .js .check__grito span:nth-child(2), .js .check__grito span:nth-child(3) { color: var(--preto); transition: color .5s linear .35s; }
-  .js .check__grito span:nth-child(3) { transition-delay: .9s; }
-  .js .check__grito span:nth-child(2)::after, .js .check__grito span:nth-child(3)::after { transform: scaleX(0); transition: transform .65s var(--curva) .15s; }
-  .js .check__grito span:nth-child(3)::after { transition-delay: .7s; }
+  .js .check__grito span:nth-child(2), .js .check__grito span:nth-child(3) { color: var(--preto); transition: color .4s linear .75s; }
+  .js .check__grito span:nth-child(3) { transition-delay: 1.65s; }
+  .js .check__grito span:nth-child(2)::after, .js .check__grito span:nth-child(3)::after { transform: rotate(-1.5deg) scaleX(0); transition: transform .8s cubic-bezier(.65, 0, .35, 1) .2s; }
+  .js .check__grito span:nth-child(3)::after { transition-delay: 1.1s; }
   .js .check__grito.visto span:nth-child(2), .js .check__grito.visto span:nth-child(3) { color: var(--cinza-escuro); }
-  .js .check__grito.visto span:nth-child(2)::after, .js .check__grito.visto span:nth-child(3)::after { transform: none; }
+  .js .check__grito.visto span:nth-child(2)::after, .js .check__grito.visto span:nth-child(3)::after { transform: rotate(-1.5deg); }
 }
 .check__intro { max-width: 58ch; }
 @media (min-width: 960px) {

@@ -407,10 +407,15 @@
   var checkGrito = $(".check__grito");
   if (checkGrito) {
     if ("IntersectionObserver" in window && !calmo) {
+      // risca quando o título chega perto do meio da tela; some e risca de novo quando ele sai e volta
       var ioG = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { checkGrito.classList.add("visto"); ioG.disconnect(); } });
-      }, { rootMargin: "0px 0px -20% 0px" });
+        es.forEach(function (e) { if (e.isIntersecting) checkGrito.classList.add("visto"); });
+      }, { rootMargin: "0px 0px -35% 0px" });
       ioG.observe(checkGrito);
+      var ioFora = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting) checkGrito.classList.remove("visto"); });
+      });
+      ioFora.observe(checkGrito);
     } else { checkGrito.classList.add("visto"); }
   }
 
