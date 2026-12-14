@@ -1,44 +1,58 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão de contatos PACI27</title>
 <link rel="stylesheet" href="base-impressos.css">
 <style>
-.folha { padding-top: 9mm; }
-.instrucao { margin-bottom: 4mm; }
-.grade { display: grid; grid-template-columns: repeat(2, 93mm); grid-auto-rows: 90mm; border-top: .5pt dashed #323537; border-left: .5pt dashed #323537; }
-.c { border-right: .5pt dashed #323537; border-bottom: .5pt dashed #323537; padding: 4.4mm 6.5mm 3mm; display: flex; flex-direction: column; font-size: 7.8pt; line-height: 1.3; overflow: hidden; }
-.c header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.6mm; border-bottom: 1.2pt solid #090C10; }
-.c header img { height: 4.4mm; }
-.c header b { font-size: 7pt; text-transform: uppercase; letter-spacing: .02em; }
-.c .aluno { margin-top: 2.4mm; }
-.c .esc { font-weight: 700; font-size: 8.2pt; margin-top: 2.4mm; }
-.c .end { margin-top: .4mm; }
-.c .tel { font-weight: 700; font-size: 10.5pt; color: #FF3300; }
-.c .wpp { margin-top: .8mm; }
-.c .sep { border-top: .6pt solid #E5E6E5; margin: 2.2mm 0 0; }
-.c .contato { margin-top: 1.6mm; display: flex; flex-direction: column; gap: .5mm; }
-.c .contato + .contato { margin-top: 2mm; }
-.c .linha i { height: 6.6mm; }
-.c .linha .f { width: 15mm; }
-.c .linha small { font-size: 6.4pt; color: #323537; margin-left: 1mm; }
+.folha { padding-top: 6mm; }
+.instrucao { margin-bottom: 3mm; }
+.grade { display: grid; grid-template-columns: repeat(2, 93mm); grid-auto-rows: 93mm; border-top: .5pt dashed #323537; border-left: .5pt dashed #323537; }
+
+/* Cartão: coluna de rótulos fixa (--rot), e todas as linhas de escrever começam e terminam no mesmo ponto. */
+.c { --rot: 19mm; --num: 5mm; border-right: .5pt dashed #323537; border-bottom: .5pt dashed #323537; padding: 4.6mm 6.5mm 4mm; display: flex; flex-direction: column; justify-content: space-between; font-size: 7.8pt; line-height: 1.3; overflow: hidden; }
+.c header { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 1.8mm; border-bottom: 1.2pt solid #090C10; }
+.c header img { height: 4.4mm; display: block; }
+.c header b { font-size: 7.4pt; }
+
+.campo { display: grid; grid-template-columns: var(--rot) 1fr; align-items: end; }
+.campo span { padding-bottom: .5mm; }
+.campo i { border-bottom: .6pt solid #090C10; height: 6.6mm; }
+
+.escola { padding: 2mm 0 2.2mm; border-top: .6pt solid #E5E6E5; border-bottom: .6pt solid #E5E6E5; }
+.escola p { margin: 0; }
+.escola .tel { margin-top: .8mm; }
+.escola .tel b { font-size: 10.5pt; color: #FF3300; }
+
+.contatos .titulo { display: grid; grid-template-columns: var(--rot) 1fr; align-items: baseline; margin-bottom: .4mm; }
+.contatos .titulo span { font-size: 6.8pt; color: #323537; }
+.contato { display: grid; grid-template-columns: var(--num) 1fr; }
+.contato + .contato { margin-top: 2mm; }
+.contato .n { align-self: start; margin-top: 2.5mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: #090C10; color: #fff; font-weight: 700; font-size: 6.2pt; line-height: 3.4mm; text-align: center; }
+.contato .campo { grid-template-columns: calc(var(--rot) - var(--num)) 1fr; }
 </style></head><body>
 <div class="folha">
   <div class="instrucao"><b>Cartão de contatos</b><span>Preencha, recorte na linha tracejada e leve um na mochila e outro na carteira.</span></div>
   <div class="grade" id="g"></div>
 </div>
 <script>
-const contato = `<div class="contato">
-    <div class="linha"><span class="f">Nome:</span><i></i></div>
-    <div class="linha"><span>Quem é? <small>Responsável, líder, pastor…</small></span><i></i></div>
-    <div class="linha"><span class="f">Telefone:</span><i></i></div>
+const contato = (n) => `<div class="contato">
+    <span class="n">${n}</span>
+    <div>
+      <div class="campo"><span>Nome</span><i></i></div>
+      <div class="campo"><span>Quem é?</span><i></i></div>
+      <div class="campo"><span>Telefone</span><i></i></div>
+    </div>
   </div>`;
 const card = `<div class="c">
   <header><img src="../site/assets/img/paci27-nome-preto.svg" alt="PACI27"><b>Contatos de viagem</b></header>
-  <div class="aluno"><div class="linha"><span class="f">Aluno(a):</span><i></i></div></div>
-  <div class="esc">Escola Pacificadores</div>
-  <div class="end">Acampamento Sítio Bom Pastor. Estrada Municipal Severino de Oliveira, 2001, Canguera. Capela do Alto–SP</div>
-  <div class="wpp">WhatsApp oficial da Escola: <span class="tel">(11) 91871-9519</span></div>
-  <div class="sep"></div>
-  ${contato}
-  ${contato}
+  <div class="campo"><span>Aluno(a)</span><i></i></div>
+  <div class="escola">
+    <p><b>Escola Pacificadores</b></p>
+    <p>Acampamento Sítio Bom Pastor. Estrada Municipal Severino de Oliveira, 2001, Canguera. Capela do Alto–SP</p>
+    <p class="tel">WhatsApp oficial da Escola: <b>(11) 91871-9519</b></p>
+  </div>
+  <div class="contatos">
+    <div class="titulo"><b>Contatos</b><span>Em “Quem é?”, escreva: responsável, líder, pastor…</span></div>
+    ${contato(1)}
+    ${contato(2)}
+  </div>
 </div>`;
 document.getElementById("g").innerHTML = card.repeat(6);
 </script>
