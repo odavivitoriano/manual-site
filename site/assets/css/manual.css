@@ -373,7 +373,8 @@ button { font: inherit; color: inherit; }
 .painel__de { font-weight: 700; font-size: 15px; }
 .painel__barra { grid-column: 1 / -1; grid-row: 2; height: 6px; background: var(--cinza-claro); }
 .painel__barra span { display: block; height: 100%; width: 0; background: var(--laranja); transition: width .4s var(--curva); }
-.painel__acoes { justify-self: end; display: flex; gap: 18px; }
+.painel__acoes { justify-self: end; display: flex; gap: 14px; }
+.painel__acoes .link { white-space: nowrap; }
 .painel.completo .painel__barra span { background: var(--preto); }
 
 .grupos { display: grid; gap: 48px; margin-top: 40px; }
