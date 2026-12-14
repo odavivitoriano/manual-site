@@ -1,0 +1,21 @@
+name: Diagnóstico do domínio
+
+# Roda só à mão (Actions › Diagnóstico do domínio › Run workflow).
+# Mostra DNS, certificado HTTPS, registro do domínio e se o FTP responde.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Diagnóstico
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: bash scripts/diagnostico.sh
