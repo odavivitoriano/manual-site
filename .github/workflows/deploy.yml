@@ -7,13 +7,13 @@ name: Publicar na Locaweb
 # Na primeira vez num domínio a pasta paci27-manual ainda não tem o publicar.php, então o
 # envio vai pelo FTP.
 #
-# Domínio: variável DOMINIO (Settings › Secrets and variables › Actions › Variables).
-# Sem ela, o padrão é https://missaoamme.org, provisório enquanto o pacificadores.org
-# estiver fora do ar. O caminho depois do domínio (/paci27-manual/) é sempre o mesmo.
-#   missaoamme.org   → Secrets AMME_FTP_SERVER, AMME_FTP_USERNAME, AMME_FTP_PASSWORD
-#                      (pasta: variável AMME_FTP_DIR, padrão /public_html/paci27-manual/)
+# Domínio: https://pacificadores.org (env DOMINIO, logo abaixo). De 14 a 15/12/2026 o site
+# esteve provisoriamente em https://missaoamme.org/paci27-manual/; depois de publicar aqui,
+# o workflow troca o que está lá por um redirecionamento 301 para o mesmo caminho neste domínio
+# (scripts/pacote-redirecionamento.sh), assim os links já enviados continuam funcionando.
 #   pacificadores.org → Secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-#                      (pasta: variável FTP_DIR, padrão /public_html/paci27-manual/)
+#                       (pasta: variável FTP_DIR, padrão /public_html/paci27-manual/)
+#   missaoamme.org    → Secrets AMME_FTP_SERVER, AMME_FTP_USERNAME, AMME_FTP_PASSWORD (reserva)
 # Ações de terceiros fixadas pelo commit (não pela etiqueta), para não mudarem sem aviso.
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     env:
-      DOMINIO: ${{ vars.DOMINIO || 'https://missaoamme.org' }}
+      DOMINIO: https://pacificadores.org   # para publicar em outro domínio, troque aqui
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -85,3 +85,10 @@ jobs:
             echo "::error::A publicação por HTTPS falhou e não há FTP de reserva. Cadastre os Secrets FTP_SERVER, FTP_USERNAME e FTP_PASSWORD (FTP da hospedagem do pacificadores.org) e rode de novo."
           fi
           exit 1
+
+      - name: Redirecionar o endereço provisório (missaoamme.org) para cá
+        if: env.DOMINIO == 'https://pacificadores.org'
+        continue-on-error: true
+        run: |
+          bash scripts/pacote-redirecionamento.sh "${DOMINIO}/paci27-manual/"
+          PUBLICAR_PASTA=_redirecionamento PUBLICAR_SITE=https://missaoamme.org/paci27-manual/ node scripts/publicar.mjs

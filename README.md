@@ -1,6 +1,6 @@
 # manual-site
 
-Site do **Manual do aluno do PACI27** (Crer & Ser): <https://missaoamme.org/paci27-manual/> (provisório, enquanto o pacificadores.org está fora do ar; depois volta para <https://pacificadores.org/paci27-manual/>)
+Site do **Manual do aluno do PACI27** (Crer & Ser): <https://pacificadores.org/paci27-manual/> (de 14 a 15/12/2026 esteve provisoriamente em missaoamme.org/paci27-manual, que agora redireciona para cá)
 
 Mesmo esquema do [lira-site](https://github.com/odavivitoriano/lira-site): cada alteração na pasta `site/` é publicada sozinha na Locaweb pelo GitHub Actions.
 
@@ -58,24 +58,15 @@ Os PDFs usam só a Metropolis (a Heading é do Adobe Fonts e a licença web não
 
 ### Domínio
 
-O domínio fica num lugar só: a variável `DOMINIO` em *Settings › Secrets and variables › Actions › Variables*.
-Sem ela, o padrão é `https://missaoamme.org`. O caminho depois do domínio é sempre `/paci27-manual/`.
-Na hora de publicar, `scripts/dominio.mjs` troca `https://pacificadores.org/` pelo domínio escolhido nos endereços
-completos do HTML (og:url, og:image e o link para a LIRA). O repositório continua escrito com pacificadores.org.
-O `.htaccess` usa o domínio em que a página foi aberta, então serve para os dois.
+O domínio fica num lugar só: `DOMINIO` no `.github/workflows/deploy.yml` (hoje `https://pacificadores.org`).
+Na hora de publicar, `scripts/dominio.mjs` troca `https://pacificadores.org/` por esse domínio nos endereços completos do HTML;
+o `.htaccess` usa o domínio em que a página foi aberta.
 
-| Domínio | Secrets do FTP (só na primeira vez em cada domínio) | Pasta no servidor |
-|---|---|---|
-| `https://missaoamme.org` (padrão) | `AMME_FTP_SERVER`, `AMME_FTP_USERNAME`, `AMME_FTP_PASSWORD` | variável `AMME_FTP_DIR`, padrão `/public_html/paci27-manual/` |
-| `https://pacificadores.org` | `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` | variável `FTP_DIR`, padrão `/public_html/paci27-manual/` |
+Depois de publicar, o workflow troca o que está em `missaoamme.org/paci27-manual/` (endereço provisório de 14 a 15/12/2026)
+por um redirecionamento 301 para o mesmo caminho no pacificadores.org (`scripts/pacote-redirecionamento.sh`).
 
-**Primeira publicação num domínio:** a pasta `paci27-manual` ainda não existe no servidor, então o `publicar.php` precisa
-chegar lá uma vez pelo FTP. Cadastre os Secrets da tabela e rode o workflow *Publicar na Locaweb* em *Actions › Run workflow*.
-Das próximas vezes, a publicação vai por HTTPS e o FTP fica só de reserva.
-
-**Quando o pacificadores.org voltar:** crie a variável `DOMINIO` com `https://pacificadores.org` e rode o workflow
-(publica lá). Depois, a pasta `paci27-manual` do missaoamme.org passa a redirecionar para o mesmo caminho no pacificadores.org,
-assim os links já enviados continuam funcionando.
+**Primeira publicação num domínio:** a pasta ainda não tem o `publicar.php`, então o primeiro envio vai por FTP com os Secrets
+`FTP_SERVER`, `FTP_USERNAME` e `FTP_PASSWORD` (pacificadores.org) ou `AMME_FTP_*` (missaoamme.org). Depois, vai por HTTPS.
 
 ## Marca
 
