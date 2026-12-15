@@ -6,7 +6,7 @@ Mesmo esquema do [lira-site](https://github.com/odavivitoriano/lira-site): cada 
 
 ## O que tem no site
 
-- Abertura, boas-vindas, onde e quando (com contagem de dias, mapa, copiar endereço e arquivo de agenda `.ics`)
+- Abertura, boas-vindas, onde e quando (com contagem de dias, mapa e copiar endereço)
 - A Missão AMME e a Escola Pacificadores
 - Os Dez Mandamentos, cada um com **Marcar como lido** (o progresso fica salvo no aparelho de quem lê)
 - Palavra final
