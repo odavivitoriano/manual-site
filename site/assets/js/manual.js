@@ -18,7 +18,30 @@
     le: function (chave) { try { return JSON.parse(localStorage.getItem(chave) || "null"); } catch (e) { return null; } },
     grava: function (chave, valor) { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {} }
   };
-  var CH_LIDOS = "paci27-manual:lidos", CH_CHECK = "paci27-manual:checklist";
+  var CH_LIDOS = "paci27-manual:lidos", CH_CHECK = "paci27-manual:checklist", CH_DOCS = "paci27-manual:documentos";
+
+  // ---------- documentos para participar: a mesma marcação vale no manual e na viagem
+  (function () {
+    var marcas = $$("[data-req]");
+    if (!marcas.length) return;
+    var prontos = guarda.le(CH_DOCS) || {};
+    var conta = $("#req-conta");
+    function atualiza() {
+      var n = marcas.filter(function (m) { return m.checked; }).length, total = marcas.length;
+      if (conta) conta.textContent = n === total ? "Todos os " + total + " documentos prontos." : n + " de " + total + " documentos prontos.";
+      var noIndice = $("#indice-req");
+      if (noIndice) noIndice.textContent = n ? n + " de " + total : "";
+    }
+    marcas.forEach(function (m) {
+      m.checked = !!prontos[m.getAttribute("data-req")];
+      m.addEventListener("change", function () {
+        if (m.checked) prontos[m.getAttribute("data-req")] = 1; else delete prontos[m.getAttribute("data-req")];
+        guarda.grava(CH_DOCS, prontos);
+        atualiza();
+      });
+    });
+    atualiza();
+  })();
 
   // ---------- aviso (toast)
   // Com uma ação ("Desfazer"), o aviso fica mais tempo e não some enquanto o mouse

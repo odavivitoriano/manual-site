@@ -171,3 +171,15 @@ section, .intro, .local, .sobre, .dez__abertura, .dez__corpo, .final, .check, .d
 
 /* Na viagem, o bloco de dúvidas repete o WhatsApp do cartão e da etapa 7: fica só no site */
 .pg-viagem .duvidas { display: none !important; }
+
+/* Documentos para participar: no PDF, sem caixa de marcar nem contagem */
+.req__marca, .req__conta { display: none !important; }
+.req__item { grid-template-columns: minmax(0, 1fr) !important; padding: 2mm 0 !important; break-inside: avoid; }
+.req { margin-top: 3mm !important; }
+.req__quem { margin-top: 1mm !important; } .req__texto { margin-top: 1mm !important; } .req__acao { display: none !important; }
+.req__titulo { font-size: 14pt !important; }
+.req__texto, .req__quem { font-size: 9.5pt !important; }
+.participar { break-before: page; padding-bottom: 0 !important; }
+.participar__cabeca { padding-top: 0 !important; border-top: 0 !important; }
+
+.so-tela { display: none !important; }

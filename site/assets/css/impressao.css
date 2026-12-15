@@ -52,3 +52,9 @@ body.so-checklist .check__grito { font-size: 36pt !important; }
 .notas { margin-top: 2mm !important; gap: 1.5mm !important; }
 .nota { font-size: 8.5pt !important; padding: 2mm 3mm !important; }
 .nota ul { margin-top: 1mm !important; }
+
+/* Documentos para participar: no papel, sem caixa de marcar nem contagem */
+.req__marca, .req__conta { display: none !important; }
+.req__item { grid-template-columns: minmax(0, 1fr) !important; }
+
+.so-tela { display: none !important; }

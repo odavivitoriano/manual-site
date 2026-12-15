@@ -462,6 +462,41 @@ html:not(.js) .mand__fim { display: none; }
 .duvidas__acoes { display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
 @media (min-width: 960px) { .duvidas { padding: 112px 0; } .duvidas__in { grid-template-columns: 1fr minmax(0, 460px); align-items: end; gap: 56px; } }
 
+/* Documentos para participar (manual) e checklist de documentos (viagem, etapa 2) ------------ */
+.participar { padding: 0 0 88px; }
+.participar__cabeca { display: grid; gap: 16px; padding-top: 56px; border-top: 2px solid var(--preto); }
+.participar__intro { max-width: 58ch; font-size: 19px; }
+.participar__mais { margin-top: 28px; max-width: 60ch; }
+@media (min-width: 960px) {
+  .participar { padding-bottom: 120px; }
+  .participar__cabeca { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 56px; }
+}
+.req { margin-top: 28px; align-self: stretch; }
+.req__conta { font-weight: 700; font-size: 15px; min-height: 1.4em; margin-bottom: 8px; }
+.req__lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--preto); }
+.req__item { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--cinza-claro); scroll-margin-top: 24px; }
+.req__marca {
+  appearance: none; -webkit-appearance: none; margin: 2px 0 0; width: 30px; height: 30px; cursor: pointer;
+  border: 2px solid var(--preto); background: var(--branco); display: grid; place-items: center;
+  transition: background-color .15s ease, border-color .15s ease; }
+.req__marca::after {
+  content: ""; width: 8px; height: 15px; margin-top: -3px;
+  border: solid var(--branco); border-width: 0 3px 3px 0; transform: rotate(45deg) scale(0);
+  transition: transform .22s cubic-bezier(.3, 1.6, .5, 1); }
+.req__marca:checked { background: var(--laranja); border-color: var(--laranja); }
+.req__marca:checked::after { transform: rotate(45deg) scale(1); }
+.req__marca:focus-visible { outline: 3px solid var(--preto); outline-offset: 3px; }
+.req__titulo { display: block; cursor: pointer; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(28px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -0.02em; }
+.etapa .req__titulo { font-size: clamp(24px, 3vw, 30px); }
+.req__marca:checked + .req__corpo .req__titulo { color: var(--cinza-escuro); text-decoration: line-through; text-decoration-color: var(--laranja); text-decoration-thickness: 3px; }
+.req__quem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-weight: 700; font-size: 17px; }
+.req__pilula { padding: 3px 8px; background: var(--preto); color: var(--branco); font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 12px; line-height: 1.3; }
+.req__texto { margin-top: 8px; max-width: 62ch; }
+.req__acao { margin-top: 10px; }
+.req__breve { display: inline-block; padding: 4px 10px; background: var(--cinza-claro); font-weight: 700; font-size: 15px; }
+html:not(.js) .req__marca, html:not(.js) .req__conta { display: none; }
+html:not(.js) .req__item { grid-template-columns: minmax(0, 1fr); }
+
 /* Rodapé: igual ao do site da LIRA ------------------------------------------------- */
 .rodape { position: relative; overflow: hidden; isolation: isolate; background: var(--preto); color: var(--branco); font-size: 14px; line-height: 1.5; }
 .rodape .wrap { position: relative; z-index: 3; }

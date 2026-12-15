@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/axg7oyu.css">
 <link rel="preload" href="assets/fonts/metropolis-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/manual.css?v=25">
+<link rel="stylesheet" href="assets/css/manual.css?v=26">
 <script src="assets/js/js.js"></script>
-<link rel="stylesheet" href="assets/css/impressao.css?v=4" media="print">
+<link rel="stylesheet" href="assets/css/impressao.css?v=5" media="print">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -119,6 +119,56 @@
 
   <!-- A Missão AMME e a Escola ------------------------------------------- -->
   <!-- Ponte para as orientações de viagem -->
+  <!-- Documentos para participar (a lista vem do scripts/montar-viagem.py, igual à da viagem) -->
+  <section class="participar" id="documentos" data-capitulo="Documentos para participar" aria-labelledby="participar-titulo">
+    <div class="wrap">
+      <div class="participar__cabeca">
+        <h2 class="titulo-secao" id="participar-titulo">Documentos para participar</h2>
+        <p class="participar__intro"><strong>Os quatro são necessários para participar da Escola.</strong><span class="so-tela"> Marque cada um quando estiver pronto: fica guardado neste aparelho.</span></p>
+      </div>
+  <!-- REQ -->
+  <div class="req">
+    <p class="req__conta" id="req-conta" aria-live="polite"></p>
+    <ol class="req__lista">
+      <li class="req__item">
+        <input class="req__marca" type="checkbox" id="req-foto" data-req="foto">
+        <div class="req__corpo">
+          <label class="req__titulo" for="req-foto">Documento oficial com foto</label>
+          <p class="req__quem"><span class="req__pilula">Obrigatório</span> Todos os alunos</p>
+          <p class="req__texto">RG ou outro documento oficial com foto, em mãos no dia da viagem. É pedido no embarque e, principalmente, para usar o traslado até a Escola.</p>
+        </div>
+      </li>
+      <li class="req__item">
+        <input class="req__marca" type="checkbox" id="req-viagem" data-req="viagem">
+        <div class="req__corpo">
+          <label class="req__titulo" for="req-viagem">Autorização de viagem</label>
+          <p class="req__quem"><span class="req__pilula">Obrigatório</span> Menores de 16 anos</p>
+          <p class="req__texto">Para quem tem menos de 16 anos e viaja sem os pais ou responsáveis. Precisa de firma reconhecida em cartório: as companhias aéreas não aceitam a assinatura pelo aplicativo do GOV.</p><p class="req__acao"><span class="req__breve">Modelo em breve</span></p>
+        </div>
+      </li>
+      <li class="req__item">
+        <input class="req__marca" type="checkbox" id="req-participacao" data-req="participacao">
+        <div class="req__corpo">
+          <label class="req__titulo" for="req-participacao">Autorização de participação</label>
+          <p class="req__quem"><span class="req__pilula">Obrigatório</span> Menores de 18 anos</p>
+          <p class="req__texto">Assinada pelos responsáveis. Autoriza a participação na Escola, a recepção, a hospedagem e o atendimento em emergências. Não precisa de cartório e pode ser enviada digitalmente.</p><p class="req__acao"><span class="req__breve">Modelo em breve</span></p>
+        </div>
+      </li>
+      <li class="req__item">
+        <input class="req__marca" type="checkbox" id="req-termo" data-req="termo">
+        <div class="req__corpo">
+          <label class="req__titulo" for="req-termo">Termo de ciência e responsabilidades</label>
+          <p class="req__quem"><span class="req__pilula">Obrigatório</span> Todos os alunos</p>
+          <p class="req__texto">Sobre o uso de imagem e os custos extras durante a Escola. É preenchido online, num formulário.</p><p class="req__acao"><span class="req__breve">Formulário em breve</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <!-- /REQ -->
+      <p class="participar__mais">Os modelos para baixar e o que vale para cada idade estão nas <a class="link-texto" href="viagem#documentacao">Orientações de viagem</a>.</p>
+    </div>
+  </section>
+
   <section class="ponte" id="viagem" data-capitulo="Orientações de viagem" aria-labelledby="ponte-titulo">
     <div class="wrap ponte__in">
       <div class="ponte__texto">
@@ -679,6 +729,7 @@
     <ol class="indice__lista">
       <li><a href="#boas-vindas" data-ir>Boas-vindas</a></li>
       <li><a href="#local" data-ir>Onde e quando</a></li>
+      <li><a href="#documentos" data-ir>Documentos para participar <span class="indice__info" id="indice-req"></span></a></li>
       <li><a href="#sobre" data-ir>A Missão AMME e a Escola</a></li>
       <li>
         <a href="#mandamentos" data-ir>Os Dez Mandamentos <span class="indice__info" id="indice-dez"></span></a>
@@ -710,6 +761,6 @@
 <div class="voo" id="voo" aria-hidden="true"><img src="assets/img/andorinha-voando.svg" alt="" width="88" height="112"></div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/manual.js?v=12"></script>
+<script src="assets/js/manual.js?v=13"></script>
 </body>
 </html>
