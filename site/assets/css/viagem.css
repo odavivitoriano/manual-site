@@ -47,9 +47,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .mapa-br__rota { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--curva); transition-delay: calc(.3s + var(--i, 0) * .09s); }
   .js .hero.pronto .mapa-br__rota { stroke-dashoffset: 0; }
-  /* Duas ondas e para: todo o movimento automático termina em até 5 s (WCAG 2.2.2) */
-  .mapa-br__onda { animation: onda 2s cubic-bezier(.2, .6, .3, 1) 2 both; }
-  .mapa-br__onda--2 { animation-delay: .8s; }
+  /* Animação contínua por escolha de design (decorativa); com "reduzir movimento" ela não roda */
+  .mapa-br__onda { animation: onda 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .mapa-br__onda--2 { animation-delay: 1.2s; }
   .js .rota__etiqueta { opacity: 0; transition: opacity .5s linear 1.6s; }
   .js .hero.pronto .rota__etiqueta { opacity: 1; }
 }

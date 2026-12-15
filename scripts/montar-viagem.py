@@ -13,7 +13,7 @@ rotas, voos = [], []
 for i, r in enumerate(m["rotas"]):
     rotas.append(f'<path class="mapa-br__rota" pathLength="1" d="{r["d"]}"/><circle class="mapa-br__origem" cx="{r["o"][0]}" cy="{r["o"][1]}" r="5"/>')
     if i % 2 == 0:  # metade das rotas com um "voo" andando
-        voos.append(f'<circle class="mapa-br__voo" r="5"><animateMotion dur="{2.4 + (i % 3) * 0.3:.1f}s" begin="{1.0 + i * 0.1:.2f}s" repeatCount="1" fill="freeze" path="{r["d"]}"/></circle>')
+        voos.append(f'<circle class="mapa-br__voo" r="5"><animateMotion dur="{4.2 + (i % 3) * 0.7:.1f}s" begin="{1.8 + i * 0.35:.2f}s" repeatCount="indefinite" path="{r["d"]}"/></circle>')
 dx, dy = m["destino"]
 
 DOCS = [

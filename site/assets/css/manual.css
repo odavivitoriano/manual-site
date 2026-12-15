@@ -62,7 +62,8 @@ button { font: inherit; color: inherit; }
 /* Textura de papel por cima, modo Clarear (Lighten), 40% (guia: 30% a 45%) */
 .textura {
   position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: url("../img/textura.jpg") center / cover;
+  /* Ladrilho espelhado (sem emenda) em densidade 2x: fica nítido em telas retina e não estica em telas grandes */
+  background: url("../img/textura-2x.jpg") 0 0 / 900px 600px repeat;
   mix-blend-mode: lighten; opacity: .4;
 }
 
@@ -490,6 +491,8 @@ html:not(.js) .mand__fim { display: none; }
   margin: 0; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain;
   background: var(--laranja); color: var(--branco);
 }
+/* No índice, que rola por dentro, a textura fica presa à tela e cobre até o fim */
+.indice > .textura { position: fixed; }
 .indice::backdrop { background: rgba(9, 12, 16, .6); }
 .indice__topo { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--margem); background: var(--laranja); }
 .indice__titulo { font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 19px; letter-spacing: 0; }
