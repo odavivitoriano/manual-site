@@ -128,6 +128,8 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column;
   font-family: var(--f-titulo); font-weight: 700; font-size: clamp(60px, 20.5vw, 236px); line-height: 1.1; letter-spacing: -0.02em; }
 .grito__linha { display: block; white-space: nowrap; }
+/* Título da abertura: "Manual" e "do aluno" mais juntos (nenhuma das duas linhas tem letra que desce) */
+.hero .grito { line-height: .9; }
 .grito__o, .grito__ex { display: inline-block; }
 
 .intro__abre { display: flex; flex-direction: column; gap: 28px; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 2px solid var(--preto); }
