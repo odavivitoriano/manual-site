@@ -19,8 +19,11 @@
   var LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÃÕÇ0123456789/:";
   $$("[data-placa]").forEach(function (el) {
     var alvo = el.getAttribute("data-placa");
-    el.setAttribute("aria-label", el.textContent.trim());
+    // O leitor de tela lê o texto normal; as letras do painel são só visuais
+    var texto = el.textContent.trim();
     el.textContent = "";
+    var sr = document.createElement("span"); sr.className = "sr"; sr.textContent = texto;
+    el.appendChild(sr);
     var caixa = document.createElement("span"); caixa.className = "placa"; caixa.setAttribute("aria-hidden", "true");
     var cs = alvo.split("").map(function (ch) {
       var c = document.createElement("span");
@@ -59,13 +62,18 @@
     casos.forEach(function (c) { c.hidden = !!idade && c.getAttribute("data-caso") !== idade; });
     if (caixaCasos) caixaCasos.classList.toggle("idade__casos--dois", !idade);
   }
+  // A escolha fica guardada neste aparelho, para quem volta à página
+  var CH_IDADE = "paci27-viagem:idade";
+  var leIdade = function () { try { return localStorage.getItem(CH_IDADE) || ""; } catch (e) { return ""; } };
+  var gravaIdade = function (v) { try { if (v) localStorage.setItem(CH_IDADE, v); else localStorage.removeItem(CH_IDADE); } catch (e) {} };
   botoes.forEach(function (b) {
     b.addEventListener("click", function () {
-      var idade = b.getAttribute("data-idade");
-      mostra(b.getAttribute("aria-pressed") === "true" ? "" : idade);
+      var idade = b.getAttribute("aria-pressed") === "true" ? "" : b.getAttribute("data-idade");
+      mostra(idade); gravaIdade(idade);
     });
   });
-  mostra("");
+  var salva = leIdade();
+  mostra(salva === "14" || salva === "16" ? salva : "");
 
   // ---------- rolagem: mapa e linha das etapas
   var hero = $(".rota"), plano = $(".rota__plano");

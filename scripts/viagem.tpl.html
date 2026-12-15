@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/axg7oyu.css">
 <link rel="preload" href="assets/fonts/metropolis-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/manual.css?v=18">
-<link rel="stylesheet" href="assets/css/viagem.css?v=3">
+<link rel="stylesheet" href="assets/css/manual.css?v=20">
+<link rel="stylesheet" href="assets/css/viagem.css?v=4">
 <script src="assets/js/js.js"></script>
 </head>
 <body class="pg-viagem">
@@ -171,17 +171,17 @@
           <div class="idade" id="idade">
             <h3 class="etapa__sub" id="idade-titulo">Que idade o aluno terá na viagem?</h3>
             <div class="idade__botoes" role="group" aria-labelledby="idade-titulo">
-              <button class="idade__botao" type="button" data-idade="14" aria-pressed="false">14 ou 15 anos</button>
-              <button class="idade__botao" type="button" data-idade="16" aria-pressed="false">16 ou 17 anos</button>
+              <button class="idade__botao" type="button" data-idade="14" aria-pressed="false" aria-controls="caso-14">14 ou 15 anos</button>
+              <button class="idade__botao" type="button" data-idade="16" aria-pressed="false" aria-controls="caso-16">16 ou 17 anos</button>
             </div>
             <div class="idade__casos">
-              <div class="idade__caso" data-caso="14" aria-live="polite">
+              <div class="idade__caso" id="caso-14" data-caso="14">
                 <h4 class="idade__titulo">Para alunos de 14 e 15 anos</h4>
                 <p>É obrigatória a apresentação da autorização de viagem adequada para deslocamento nacional desacompanhado, conforme as exigências legais. Deverá ser utilizada a Autorização de Viagem admitida pela legislação, <strong>com firma reconhecida em cartório</strong>, observadas as condições aplicáveis.</p>
                 <p class="aviso-forte"><strong>Importante:</strong> Houve mudança e as companhias aéreas não aceitam mais assinatura <strong>via aplicativo do GOV.</strong> Somente física com reconhecimento em cartório.</p>
                 <p>A Escola disponibiliza o modelo (obrigatório para esta idade): <a class="link-texto" href="#doc-autorizacao-14">Autorização de viagem (14 e 15 anos)</a>.</p>
               </div>
-              <div class="idade__caso" data-caso="16" aria-live="polite">
+              <div class="idade__caso" id="caso-16" data-caso="16">
                 <h4 class="idade__titulo">Para alunos de 16 e 17 anos</h4>
                 <p>A legislação permite viagens nacionais desacompanhadas mediante documento oficial com foto, sem necessidade de autorização judicial ou autorização legal de viagem.</p>
                 <p>Entretanto, a Escola Pacificadores solicitará autorização expressa dos responsáveis para participação do adolescente na atividade e para os procedimentos de recepção, hospedagem e atendimento em situações de emergência. (Não precisa ser reconhecida em cartório e pode ser enviada digitalmente)</p>
@@ -318,22 +318,38 @@
       </ul>
     </div>
   </section>
+
+  <!-- Dúvidas -->
+  <section class="duvidas" id="duvidas" data-capitulo="Dúvidas" aria-labelledby="duvidas-titulo">
+    <div class="wrap duvidas__in">
+      <div>
+        <h2 class="titulo-secao" id="duvidas-titulo">Ficou com alguma dúvida?</h2>
+        <p class="duvidas__texto">Fale com a Escola pelo WhatsApp oficial.</p>
+      </div>
+      <div class="duvidas__acoes">
+        <a class="botao botao--branco botao--grande" href="https://wa.me/5511918719519" target="_blank" rel="noopener">Falar no WhatsApp <span class="nb">(11) 91871-9519</span></a>
+        <a class="botao botao--contorno-branco" href="./">Ler o manual do aluno</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__in">
-      <img class="rodape__assinatura" src="assets/img/assinatura-branca.svg" alt="PACI27" width="48" height="50">
+      <img class="rodape__assinatura" src="assets/img/assinatura-paci27-branca.png" alt="PACI27" width="200" height="209">
       <div class="rodape__texto">
-        <p class="rodape__forte">Orientações de viagem do PACI27, de 10 a 22 de janeiro de 2027.</p>
+        <p class="rodape__forte">Orientações de viagem: o guia da viagem para o PACI27, de 10 a 22 de janeiro de 2027.</p>
         <p>A Escola Pacificadores é realizada pela Missão AMME.</p>
       </div>
       <ul class="rodape__links">
-        <li><a href="./">Manual do aluno</a></li>
+        <li><a href="https://form.jotform.com/midiaamme/paci27" target="_blank" rel="noopener">Inscrição no PACI27</a></li>
         <li><a href="https://www.instagram.com/escolapacificadores/" target="_blank" rel="noopener">Instagram do PACI</a></li>
+        <li><a href="https://www.instagram.com/missaoamme/" target="_blank" rel="noopener">Instagram da Missão AMME</a></li>
       </ul>
     </div>
   </div>
+  <div class="textura" aria-hidden="true"></div>
 </footer>
 
 <aside class="barra" id="barra" aria-label="Progresso da leitura">
@@ -367,7 +383,9 @@
         </ol>
       </li>
       <li><a href="#documentos" data-ir>Documentos para baixar</a></li>
+      <li><a href="#duvidas" data-ir>Dúvidas</a></li>
       <li><a href="./">Manual do aluno</a></li>
+      <li><a href="https://wa.me/5511918719519" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
     </ol>
   </nav>
   <div class="textura" aria-hidden="true"></div>
@@ -375,7 +393,7 @@
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/manual.js?v=10"></script>
-<script src="assets/js/viagem.js?v=2"></script>
+<script src="assets/js/manual.js?v=11"></script>
+<script src="assets/js/viagem.js?v=3"></script>
 </body>
 </html>

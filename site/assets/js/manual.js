@@ -21,14 +21,36 @@
   var CH_LIDOS = "paci27-manual:lidos", CH_CHECK = "paci27-manual:checklist";
 
   // ---------- aviso (toast)
-  var aviso = $("#aviso"), avisoTempo;
-  function avisa(texto) {
+  // Com uma ação ("Desfazer"), o aviso fica mais tempo e não some enquanto o mouse
+  // ou o foco do teclado estiver nele.
+  var aviso = $("#aviso"), avisoTempo, avisoParado = false;
+  function some() { if (!avisoParado) aviso.classList.remove("visivel"); }
+  function avisa(texto, acao) {
     if (!aviso) return;
-    aviso.textContent = texto;
+    aviso.textContent = "";
+    var t = document.createElement("span"); t.textContent = texto; aviso.appendChild(t);
+    if (acao) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "aviso__acao"; b.textContent = acao.rotulo;
+      b.addEventListener("click", function () { avisoParado = false; aviso.classList.remove("visivel"); acao.faz(); });
+      aviso.appendChild(b);
+    }
     aviso.classList.add("visivel");
     clearTimeout(avisoTempo);
-    avisoTempo = setTimeout(function () { aviso.classList.remove("visivel"); }, 3200);
+    avisoTempo = setTimeout(some, acao ? 8000 : 3200);
   }
+  if (aviso) {
+    var para = function () { avisoParado = true; clearTimeout(avisoTempo); };
+    var segue = function () { avisoParado = false; clearTimeout(avisoTempo); avisoTempo = setTimeout(some, 2500); };
+    aviso.addEventListener("mouseenter", para); aviso.addEventListener("mouseleave", segue);
+    aviso.addEventListener("focusin", para); aviso.addEventListener("focusout", segue);
+  }
+
+  // Links que abrem outra aba avisam isso a quem usa leitor de tela
+  $$('a[target="_blank"]').forEach(function (a) {
+    var sr = document.createElement("span"); sr.className = "sr"; sr.textContent = " (abre em outra aba)";
+    a.appendChild(sr);
+  });
 
   // ---------- voo da andorinha (comemoração)
   var voo = $("#voo");
@@ -146,6 +168,14 @@
     var frase = n === 0 ? "Nenhum lido ainda" : n === 10 ? "Você leu os 10." : (n === 1 ? "1 de 10 lido" : n + " de 10 lidos");
     if (dezConta) dezConta.textContent = frase;
     if (indiceDez) indiceDez.textContent = n ? n + " de 10" : "";
+    // Quem já começou volta direto ao primeiro mandamento que falta ler
+    var heroLer = $("#hero-ler");
+    if (heroLer) {
+      var falta = 0;
+      for (var j = 1; j <= 10; j++) if (!lidos[j]) { falta = j; break; }
+      if (n > 0 && falta) { heroLer.textContent = "Continuar no mandamento " + falta; heroLer.setAttribute("href", "#m" + falta); }
+      else { heroLer.textContent = "Começar a leitura"; heroLer.setAttribute("href", "#boas-vindas"); }
+    }
   }
   botoesLido.forEach(function (b) {
     b.addEventListener("click", function () {
@@ -169,6 +199,7 @@
   var marcados = guarda.le(CH_CHECK) || {};
   var feitosEl = $("#painel-feitos"), totalEl = $("#painel-total"), barraEl = $("#painel-barra"), painel = $("#painel");
   var indiceCheck = $("#indice-check");
+  var gruposEl = $("#grupos"), pronto = $("#grupos-pronto"), botaoFalta = $("#check-falta"), soFalta = false;
   caixas.forEach(function (c) { c.checked = !!marcados[c.getAttribute("data-item")]; });
   function contaCheck(comemora) {
     var total = caixas.length, feitos = 0;
@@ -178,6 +209,8 @@
     if (barraEl) barraEl.style.width = (total ? feitos / total * 100 : 0) + "%";
     if (painel) painel.classList.toggle("completo", feitos === total);
     if (indiceCheck) indiceCheck.textContent = feitos ? feitos + " de " + total : "";
+    caixas.forEach(function (c) { var li = c.closest("li"); if (li) li.classList.toggle("marcado", c.checked); });
+    if (pronto) pronto.hidden = !(soFalta && feitos === total);
     $$(".grupo").forEach(function (g) {
       var cs = $$("input", g), f = 0;
       cs.forEach(function (c) { if (c.checked) f++; });
@@ -196,6 +229,14 @@
     });
   });
   contaCheck(false);
+  if (botaoFalta && gruposEl) botaoFalta.addEventListener("click", function () {
+    soFalta = !soFalta;
+    botaoFalta.setAttribute("aria-pressed", soFalta ? "true" : "false");
+    gruposEl.classList.toggle("so-falta", soFalta);
+    contaCheck(false);
+    var faltam = caixas.filter(function (c) { return !c.checked; }).length;
+    avisa(soFalta ? (faltam ? "Mostrando só os " + faltam + " itens que faltam." : "Nada falta: a mala está pronta.") : "Mostrando todos os itens.");
+  });
   var limpar = $("#check-limpar");
   if (limpar) limpar.addEventListener("click", function () {
     var algum = caixas.some(function (c) { return c.checked; });
@@ -203,7 +244,11 @@
     var antes = {}; for (var k in marcados) antes[k] = 1;
     caixas.forEach(function (c) { c.checked = false; });
     marcados = {}; guarda.grava(CH_CHECK, marcados); contaCheck(false);
-    avisa("Checklist desmarcado.");
+    avisa("Checklist desmarcado.", { rotulo: "Desfazer", faz: function () {
+      marcados = antes; guarda.grava(CH_CHECK, marcados);
+      caixas.forEach(function (c) { c.checked = !!marcados[c.getAttribute("data-item")]; });
+      contaCheck(false); avisa("Marcações de volta.");
+    } });
   });
   var imprimir = $("#check-imprimir");
   if (imprimir) imprimir.addEventListener("click", function () {
@@ -232,6 +277,9 @@
     indice.addEventListener("click", function (e) { if (e.target === indice) fechaIndice(); });
   }
   if (abrirIndice) abrirIndice.addEventListener("click", abreIndice);
+  // Tocar no nome do capítulo, na barra, também abre o índice
+  var capBarra = $(".barra__capitulo");
+  if (capBarra) capBarra.addEventListener("click", abreIndice);
   if (fecharIndice) fecharIndice.addEventListener("click", fechaIndice);
   $$("[data-ir]").forEach(function (a) {
     a.addEventListener("click", function (e) {
@@ -266,7 +314,7 @@
       if (!arrasta) {
         ry += vy; vy *= 0.95;
         if (Math.abs(vy) < 0.4) {
-          var alvo = REP_Y + olhaY * 30 + (calmo ? 0 : Math.sin(t / 1700) * 10);
+          var alvo = REP_Y + olhaY * 30;
           ry += (perto(alvo) - ry) * 0.05;
         }
       }
@@ -375,7 +423,7 @@
         var rf = finalTexto.getBoundingClientRect();
         var prog = (vh * 0.85 - rf.top) / (rf.height + vh * 0.35);
         var acesas = Math.round(Math.max(0, Math.min(1, prog)) * palavras.length);
-        for (var i = 0; i < palavras.length; i++) palavras[i].style.opacity = i < acesas ? "1" : "0.22";
+        for (var i = 0; i < palavras.length; i++) palavras[i].style.opacity = i < acesas ? "1" : "0.55"; // 0,55 ainda passa no contraste mínimo (4,5:1)
       }
     }
   }

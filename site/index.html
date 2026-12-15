@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/axg7oyu.css">
 <link rel="preload" href="assets/fonts/metropolis-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/manual.css?v=19">
+<link rel="stylesheet" href="assets/css/manual.css?v=20">
 <script src="assets/js/js.js"></script>
 <link rel="stylesheet" href="assets/css/impressao.css?v=4" media="print">
 </head>
@@ -52,7 +52,7 @@
         <span class="grito grito--titulo"><span class="grito__linha">Manual</span> <span class="grito__linha">do aluno</span></span>
       </h1>
       <div class="hero__acoes">
-        <a class="botao botao--preto" href="#boas-vindas">Começar a leitura</a>
+        <a class="botao botao--preto" href="#boas-vindas" id="hero-ler">Começar a leitura</a>
         <a class="botao botao--contorno-branco" href="#checklist">Ir para o checklist</a>
         <a class="botao botao--branco botao--viagem" href="viagem.html"><svg class="botao__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>Orientações de viagem</a>
       </div>
@@ -223,7 +223,10 @@
             <li>Durante a Escola, desconecte-se de itens que atrapalhem sua participação e promovam distração como fones de ouvido e eletrônicos.</li>
             <li>O uso excessivo de celular será disciplinado pois atrapalha o foco. A critério da equipe, os aparelhos poderão ser recolhidos.</li>
           </ul>
-          <button class="lido" type="button" data-lido="1" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="1" aria-pressed="false" aria-label="Marcar como lido: Entregue a sua vida"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m2" data-ir>Próximo: 2. Adore verdadeiramente</a>
+          </div>
         </div>
       </article>
 
@@ -244,7 +247,10 @@
             <li>Mantenha o celular e outros dispositivos eletrônicos em segundo plano, dedicando sua atenção aos ensinamentos, às experiências e à convivência durante a Escola.</li>
             <li>Cultive uma postura de humildade, evitando a busca por reconhecimento pessoal e valorizando o crescimento coletivo acima da competição.</li>
           </ul>
-          <button class="lido" type="button" data-lido="2" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="2" aria-pressed="false" aria-label="Marcar como lido: Adore verdadeiramente"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m3" data-ir>Próximo: 3. Controle a sua língua</a>
+          </div>
         </div>
       </article>
 
@@ -266,7 +272,10 @@
             <li>Valorize a unidade cristã, reconhecendo e respeitando as diferentes denominações, igrejas e ministérios.</li>
             <li>Acolha as diferentes expressões de culto, respeitando os estilos litúrgicos e as formas de adoração presentes entre os participantes.</li>
           </ul>
-          <button class="lido" type="button" data-lido="3" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="3" aria-pressed="false" aria-label="Marcar como lido: Controle a sua língua"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m4" data-ir>Próximo: 4. Santifique o tempo</a>
+          </div>
         </div>
       </article>
 
@@ -288,7 +297,10 @@
             <li>Mantenha o foco e a atenção durante as aulas, dedicando-se ao estudo das Escrituras e acompanhando as atividades propostas.</li>
             <li>Valorize os momentos de ensino, contribuindo para um ambiente de respeito, concentração e aprendizado coletivo. Utilize o celular conforme as orientações da equipe docente.</li>
           </ul>
-          <button class="lido" type="button" data-lido="4" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="4" aria-pressed="false" aria-label="Marcar como lido: Santifique o tempo"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m5" data-ir>Próximo: 5. Obedeça seus líderes</a>
+          </div>
         </div>
       </article>
 
@@ -313,7 +325,10 @@
             <li>Encaminhe à equipe responsável as necessidades de aconselhamento e cuidado pastoral. Durante a Escola, essa responsabilidade será exercida pela equipe designada.</li>
             <li>Líderes admitidos como acompanhantes de adolescentes também participam como alunos durante a Escola, seguindo as mesmas orientações. Todos os alunos estão sob a autoridade e orientação do corpo docente.</li>
           </ul>
-          <button class="lido" type="button" data-lido="5" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="5" aria-pressed="false" aria-label="Marcar como lido: Obedeça seus líderes"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m6" data-ir>Próximo: 6. Ajude o próximo</a>
+          </div>
         </div>
       </article>
 
@@ -338,7 +353,10 @@
             <li>Promova a inclusão, a comunhão e o acolhimento entre todos, contribuindo para que cada pessoa seja respeitada e valorizada na convivência da Escola.</li>
             <li>Cultive relacionamentos marcados pela generosidade, pelo cuidado e pela consideração, reconhecendo que suas palavras e atitudes podem fortalecer ou ferir outras pessoas.</li>
           </ul>
-          <button class="lido" type="button" data-lido="6" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="6" aria-pressed="false" aria-label="Marcar como lido: Ajude o próximo"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m7" data-ir>Próximo: 7. Mantenha a pureza</a>
+          </div>
         </div>
       </article>
 
@@ -360,7 +378,10 @@
             <li>Solteiros, namorados ou noivos admitidos na Escola devem preservar a discrição nos relacionamentos, sem contatos privados ou demonstrações de afeto.</li>
             <li>Cumpra integralmente as orientações para o uso da piscina. Dentro e fora da água, use roupas de banho que cubram adequadamente o corpo.</li>
           </ul>
-          <button class="lido" type="button" data-lido="7" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="7" aria-pressed="false" aria-label="Marcar como lido: Mantenha a pureza"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m8" data-ir>Próximo: 8. Administre os recursos</a>
+          </div>
         </div>
       </article>
 
@@ -389,7 +410,10 @@
             <li>Utilize alimentos, água e demais recursos com responsabilidade e moderação. Situações de desperdício serão tratadas inicialmente com orientação e advertência, podendo resultar em outras medidas disciplinares.</li>
             <li>Cuide dos equipamentos e das instalações do sítio e da Escola, utilizando-os adequadamente. Danos causados por negligência ou intencionalmente deverão ser reparados ou compensados pelo responsável, de maneira justa e imediata.</li>
           </ul>
-          <button class="lido" type="button" data-lido="8" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="8" aria-pressed="false" aria-label="Marcar como lido: Administre os recursos"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m9" data-ir>Próximo: 9. Fale sempre a verdade</a>
+          </div>
         </div>
       </article>
 
@@ -411,7 +435,10 @@
             <li>Honre seus compromissos e promessas, cumprindo o que foi assumido.</li>
             <li>Em debates, jogos e competições didáticas, pratique o fair play, respeite as regras e aja com honestidade, sem recorrer a artifícios para obter vantagens.</li>
           </ul>
-          <button class="lido" type="button" data-lido="9" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="9" aria-pressed="false" aria-label="Marcar como lido: Fale sempre a verdade"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#m10" data-ir>Próximo: 10. Agradeça por tudo</a>
+          </div>
         </div>
       </article>
 
@@ -431,7 +458,10 @@
             <li>Organize previamente os medicamentos de uso pessoal necessários para os dias de viagem e de permanência na Escola, considerando que a equipe não administra medicamentos.</li>
             <li>Mantenha seus documentos pessoais e, quando houver, os dados e a carteirinha do convênio médico disponíveis para eventual necessidade de atendimento. Em situações de emergência, a equipe providenciará o encaminhamento ao serviço médico.</li>
           </ul>
-          <button class="lido" type="button" data-lido="10" aria-pressed="false"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+          <div class="mand__fim">
+            <button class="lido" type="button" data-lido="10" aria-pressed="false" aria-label="Marcar como lido: Agradeça por tudo"><span class="lido__caixa" aria-hidden="true"></span><span class="lido__texto">Marcar como lido</span></button>
+            <a class="mand__prox" href="#palavra-final" data-ir>Próximo: palavra final</a>
+          </div>
         </div>
       </article>
     </div>
@@ -462,13 +492,16 @@
           <p class="painel__conta" aria-live="polite"><span class="painel__feitos" id="painel-feitos">0</span> <span class="painel__de">de <span id="painel-total">0</span> itens</span></p>
           <div class="painel__barra" aria-hidden="true"><span id="painel-barra"></span></div>
           <div class="painel__acoes">
-            <button class="link" type="button" id="check-imprimir">Imprimir</button>
-            <button class="link" type="button" id="check-limpar">Desmarcar tudo</button>
+            <button class="link" type="button" id="check-falta" aria-pressed="false" aria-controls="grupos">Só o que falta</button>
           </div>
         </div>
       </div>
+      <div class="check__acoes">
+        <button class="link" type="button" id="check-imprimir">Imprimir o checklist</button>
+        <button class="link" type="button" id="check-limpar">Desmarcar tudo</button>
+      </div>
 
-      <div class="grupos">
+      <div class="grupos" id="grupos">
         <fieldset class="grupo" data-grupo="documentos">
           <legend class="grupo__titulo">Documentos e itens importantes</legend>
           <p class="grupo__onde">Para trazer na mochila <span class="grupo__conta" aria-hidden="true"></span></p>
@@ -590,6 +623,7 @@
           </div>
         </fieldset>
       </div>
+      <p class="grupos__pronto" id="grupos-pronto" hidden>Tudo marcado. Sua mala está pronta.</p>
     </div>
   </section>
 
@@ -613,17 +647,19 @@
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__in">
-      <div class="rodape__assinatura rodape__e" aria-hidden="true"><div class="e3d"><div class="e3d__giro"><img class="e3d__camada" src="assets/img/e-laranja.svg" alt="" draggable="false"></div></div></div>
+      <img class="rodape__assinatura" src="assets/img/assinatura-paci27-branca.png" alt="PACI27" width="200" height="209">
       <div class="rodape__texto">
-        <p class="rodape__forte">Manual do aluno do PACI27, de 10 a 22 de janeiro de 2027.</p>
+        <p class="rodape__forte">Manual do aluno: o guia do PACI27, de 10 a 22 de janeiro de 2027.</p>
         <p>A Escola Pacificadores é realizada pela Missão AMME.</p>
       </div>
       <ul class="rodape__links">
+        <li><a href="https://form.jotform.com/midiaamme/paci27" target="_blank" rel="noopener">Inscrição no PACI27</a></li>
         <li><a href="https://www.instagram.com/escolapacificadores/" target="_blank" rel="noopener">Instagram do PACI</a></li>
         <li><a href="https://www.instagram.com/missaoamme/" target="_blank" rel="noopener">Instagram da Missão AMME</a></li>
       </ul>
     </div>
   </div>
+  <div class="textura" aria-hidden="true"></div>
 </footer>
 
 <!-- Barra de capítulo: aparece depois da abertura -->
@@ -666,6 +702,7 @@
       <li><a href="#duvidas" data-ir>Dúvidas</a></li>
       <li><a href="viagem.html">Orientações de viagem</a></li>
       <li><a href="downloads/Manual-do-aluno-PACI27.pdf" download>Baixar em PDF</a></li>
+      <li><a href="https://wa.me/5511918719519" target="_blank" rel="noopener">Falar no WhatsApp</a></li>
     </ol>
   </nav>
   <div class="textura" aria-hidden="true"></div>
@@ -675,6 +712,6 @@
 <div class="voo" id="voo" aria-hidden="true"><img src="assets/img/andorinha-voando.svg" alt="" width="88" height="112"></div>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
-<script src="assets/js/manual.js?v=10"></script>
+<script src="assets/js/manual.js?v=11"></script>
 </body>
 </html>

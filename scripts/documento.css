@@ -11,7 +11,7 @@ a { color: inherit !important; text-decoration: none !important; }
 
 /* Fora do papel */
 .pular, .barra, .indice, .voo, .aviso, .textura, .hero__camada, .sobre__e, .dez__andorinha, .final__andorinha,
-.lido, .local__mapa, .local__acoes, .hero__acoes, .dez__ajuda, .dez__mapa, .dez__conta, .duvidas__acoes, .painel,
+.lido, .mand__fim, .check__acoes, .local__mapa, .local__acoes, .hero__acoes, .dez__ajuda, .dez__mapa, .dez__conta, .duvidas__acoes, .painel,
 .contagem, .rodape__links, .check__grito, .hero__pdf, .ponte__acoes, .intro__abre, .competencias, .ciclo,
 .rota__mapa, .rota__acoes, .etapas__linha, .idade__botoes, .chegada__ave, .doc__icone, .topo__voltar, .rodape__assinatura { display: none !important; }
 
@@ -168,3 +168,6 @@ section, .intro, .local, .sobre, .dez__abertura, .dez__corpo, .final, .check, .d
 .final__texto, .final { line-height: 1.3 !important; }
 .final { margin-bottom: 1mm !important; }
 .docs .titulo-secao { margin-bottom: 1mm !important; }
+
+/* Na viagem, o bloco de dúvidas repete o WhatsApp do cartão e da etapa 7: fica só no site */
+.pg-viagem .duvidas { display: none !important; }

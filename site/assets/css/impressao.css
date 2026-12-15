@@ -3,7 +3,7 @@
 @page { margin: 14mm; }
 body { padding: 0 !important; font-size: 11pt; background: #fff !important; }
 .barra, .indice, .voo, .aviso, .pular, .textura, .hero__camada, .sobre__e, .dez__andorinha, .final__andorinha,
-.lido, .local__mapa, .painel__acoes, .local__acoes, .hero__acoes, .dez__ajuda, .dez__mapa, .duvidas__acoes { display: none !important; }
+.lido, .mand__fim, .check__acoes, .local__mapa, .painel__acoes, .local__acoes, .hero__acoes, .dez__ajuda, .dez__mapa, .duvidas__acoes { display: none !important; }
 .hero, .sobre, .dez__abertura, .final, .duvidas, .rodape { background: #fff !important; color: #090C10 !important; }
 .hero *, .sobre *, .dez__abertura *, .final *, .duvidas *, .rodape *, .texto--claro { color: #090C10 !important; border-color: #090C10 !important; }
 .numero__valor, .mand__num, .contagem__n { color: #FF3300 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
