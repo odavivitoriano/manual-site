@@ -244,6 +244,13 @@ button { font: inherit; color: inherit; }
   margin-left: calc(var(--i, 0) * clamp(14px, 5vw, 44px));
   padding: 12px 14px 14px; border-top: 1px solid var(--branco); border-left: 1px solid var(--branco);
   font-family: var(--f-titulo); font-weight: 700; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
+/* O degrau de cada competência vem daqui (a CSP do site não aceita style= no HTML) */
+.competencias li:nth-child(1) { --i: 0; }
+.competencias li:nth-child(2) { --i: 1; }
+.competencias li:nth-child(3) { --i: 2; }
+.competencias li:nth-child(4) { --i: 3; }
+.competencias li:nth-child(5) { --i: 4; }
+.competencias li:nth-child(6) { --i: 5; }
 .competencias__n { flex: none; min-width: 2.2em; font-family: var(--f-rotulo); font-stretch: 125%; font-weight: 800; font-size: 13px; letter-spacing: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .js .competencias li { opacity: 0; transform: translateX(-16px); transition: opacity .5s var(--curva), transform .7s var(--curva); transition-delay: calc(var(--i, 0) * .1s); }

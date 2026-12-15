@@ -112,7 +112,7 @@ function confere_token($token) {
         if (!isset($dados[$campo])) return 'falta ' . $campo;
         if ($valor !== null && (string) $dados[$campo] !== $valor) return $campo . ' não autorizado';
     }
-    if (strpos((string) $dados['workflow_ref'], $WORKFLOW) !== 0) return 'workflow não autorizado';
+    if ((string) $dados['workflow_ref'] !== $WORKFLOW) return 'workflow não autorizado'; // exato: nem outro branch com nome parecido
     if (!isset($dados['event_name']) || !in_array($dados['event_name'], $EVENTOS, true)) return 'evento não autorizado';
     if (!isset($dados['exp'], $dados['iat']) || $dados['exp'] < $agora - 30 || $dados['iat'] > $agora + 120 || $dados['exp'] - $dados['iat'] > 3600) return 'token vencido';
     return '';

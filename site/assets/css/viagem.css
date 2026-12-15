@@ -36,6 +36,7 @@
 .mapa-br__ponto { fill: var(--laranja); stroke: var(--branco); stroke-width: 3; }
 .mapa-br__onda { fill: none; stroke: var(--laranja); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
 .rota__etiqueta {
+  --x: 64.92%; --y: 69.78%; /* o viagem.js ajusta a partir do mapa */
   position: absolute; left: var(--x); top: var(--y);
   /* Acima do ponto, centralizada, e sem crescer com o zoom: não sai da tela em nenhuma largura */
   transform-origin: 50% 100%;

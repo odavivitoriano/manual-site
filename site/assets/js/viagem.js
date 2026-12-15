@@ -12,6 +12,11 @@
 
   // ---------- rotas: cada uma começa um pouco depois da outra; voos param se o sistema pede calma
   $$(".mapa-br__rota").forEach(function (r, i) { r.style.setProperty("--i", i); });
+  // Posição da etiqueta de Capela do Alto sobre o mapa (pelo CSSOM, que a CSP do site permite)
+  $$(".rota__etiqueta[data-x]").forEach(function (et) {
+    et.style.setProperty("--x", et.getAttribute("data-x") + "%");
+    et.style.setProperty("--y", et.getAttribute("data-y") + "%");
+  });
   var svg = $(".mapa-br");
   if (svg && calmo && svg.pauseAnimations) { svg.pauseAnimations(); $$(".mapa-br__voo").forEach(function (v) { v.style.display = "none"; }); }
 

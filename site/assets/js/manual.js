@@ -299,12 +299,17 @@
 
   // ---------- "&" em 3D: arraste para girar, toque para um giro, acompanha o cursor
   $$(".e3d").forEach(function (e3d) {
-    var giro = $(".e3d__giro", e3d), N3 = 30, h3 = "";
+    // Camadas criadas uma a uma: a profundidade (--k) vai pelo CSSOM, que a CSP do site permite
+    var giro = $(".e3d__giro", e3d), N3 = 30;
+    giro.textContent = "";
     for (var c3 = 0; c3 < N3; c3++) {
       var ponta = c3 === 0 || c3 === N3 - 1;
-      h3 += '<img class="e3d__camada" src="assets/img/' + (ponta ? "e-laranja.svg" : "e-laranja-lado.svg") + '" alt="" draggable="false" style="--k:' + (c3 / (N3 - 1) - 0.5).toFixed(4) + '">';
+      var cam = document.createElement("img");
+      cam.className = "e3d__camada"; cam.alt = ""; cam.draggable = false;
+      cam.src = "assets/img/" + (ponta ? "e-laranja.svg" : "e-laranja-lado.svg");
+      cam.style.setProperty("--k", (c3 / (N3 - 1) - 0.5).toFixed(4));
+      giro.appendChild(cam);
     }
-    giro.innerHTML = h3;
     var REP_Y = -22, REP_X = 8;
     var ry = REP_Y, rx = REP_X, vy = 0, olhaX = 0, olhaY = 0;
     var arrasta = false, ultX = 0, andou = 0, ativo3 = false, visto3 = !("IntersectionObserver" in window);
